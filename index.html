@@ -85,7 +85,7 @@
               </div>
               <div style="min-width:0">
                 <div class="tile-title">Crear nueva bóveda</div>
-                <div class="tile-sub">Genera DEK, clave maestra y Recovery Key</div>
+                <div class="tile-sub">Clave maestra y 3 preguntas de seguridad</div>
               </div>
             </div>
             <svg width="18" height="18" style="color:var(--text-muted);flex-shrink:0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -145,12 +145,12 @@
 
           <div style="text-align:center">
             <button id="btn-show-recovery" type="button" class="btn-link">
-              ¿Olvidaste tu contraseña? Usar clave de recuperación
+              ¿Olvidaste tu contraseña? Recuperar acceso
             </button>
           </div>
         </form>
 
-        <!-- Formulario: Recuperar acceso con Recovery Key (.txt o pegada) -->
+        <!-- Formulario: Recuperar acceso (3 preguntas en MAYÚSCULAS o Recovery Key heredada) -->
         <form id="form-recovery" class="surface-card surface-card-cyan hidden">
           <div class="form-header">
             <div style="min-width:0">
@@ -160,24 +160,44 @@
             <button type="button" id="btn-cancel-recovery" class="btn-ghost">Volver</button>
           </div>
 
-          <p class="text-muted" style="margin:0">
-            Pega tu <strong style="color:var(--text-primary)">Recovery Key</strong> o carga directamente el archivo <strong style="color:var(--text-primary)">.txt</strong> de respaldo que guardaste al crear la bóveda.
-          </p>
-
-          <button id="btn-load-recovery-txt" type="button" class="btn btn-soft-cyan btn-full">
-            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-            </svg>
-            Cargar archivo .txt de respaldo
-          </button>
-          <input id="recovery-txt-input" type="file" accept=".txt,text/plain" class="hidden" />
-
-          <div class="field-group">
-            <label for="recovery-key-input" class="field-label">Recovery Key (Base32)</label>
-            <textarea id="recovery-key-input" rows="3" required placeholder="ABCD-EFGH-JKLM-..." class="input-field mono" style="text-transform:uppercase;letter-spacing:0.06em"></textarea>
+          <!-- Bloque principal: 3 preguntas de seguridad en MAYÚSCULAS -->
+          <div id="recovery-questions-block" style="display:flex;flex-direction:column;gap:12px">
+            <p class="text-muted" style="margin:0">
+              Responde tus 3 preguntas de seguridad exactamente <strong style="color:var(--text-primary)">EN MAYÚSCULAS</strong> para recuperar el acceso.
+            </p>
+            <div class="field-group">
+              <label for="recovery-q1" class="field-label">1. Nombre de tu primer perro (MAYÚSCULAS)</label>
+              <input id="recovery-q1" type="text" autocomplete="off" autocapitalize="characters" placeholder="EJ. TOBY" class="input-field" />
+            </div>
+            <div class="field-group">
+              <label for="recovery-q2" class="field-label">2. Marca y modelo de tu primer coche (MAYÚSCULAS)</label>
+              <input id="recovery-q2" type="text" autocomplete="off" autocapitalize="characters" placeholder="EJ. SEAT IBIZA" class="input-field" />
+            </div>
+            <div class="field-group">
+              <label for="recovery-q3" class="field-label">3. Marca de tu primera moto (MAYÚSCULAS)</label>
+              <input id="recovery-q3" type="text" autocomplete="off" autocapitalize="characters" placeholder="EJ. YAMAHA" class="input-field" />
+            </div>
           </div>
 
-          <button id="btn-submit-recovery" type="submit" class="btn btn-cyan btn-full">Desenvolver DEK y abrir</button>
+          <!-- Bloque heredado: solo visible si se abre un .vault antiguo con Recovery Key .txt -->
+          <div id="recovery-legacy-block" class="hidden" style="display:flex;flex-direction:column;gap:12px">
+            <p class="text-muted" style="margin:0">
+              Esta bóveda usa una <strong style="color:var(--text-primary)">Recovery Key (.txt)</strong> antigua. Pégala o carga el archivo de respaldo.
+            </p>
+            <button id="btn-load-recovery-txt" type="button" class="btn btn-soft-cyan btn-full">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              Cargar archivo .txt de respaldo
+            </button>
+            <input id="recovery-txt-input" type="file" accept=".txt,text/plain" class="hidden" />
+            <div class="field-group">
+              <label for="recovery-key-input" class="field-label">Recovery Key (Base32)</label>
+              <textarea id="recovery-key-input" rows="3" placeholder="ABCD-EFGH-JKLM-..." class="input-field mono" style="text-transform:uppercase;letter-spacing:0.06em"></textarea>
+            </div>
+          </div>
+
+          <button id="btn-submit-recovery" type="submit" class="btn btn-cyan btn-full">Recuperar y abrir bóveda</button>
         </form>
 
         <!-- Formulario: Crear nueva bóveda -->
@@ -214,11 +234,26 @@
             <input id="create-password-confirm" type="password" minlength="8" required autocomplete="new-password" placeholder="Repite la contraseña maestra" class="input-field" />
           </div>
 
-          <p class="text-xs text-muted" style="margin:0">
-            Al continuar se generará una <strong style="color:var(--text-primary)">Recovery Key (256 bits)</strong> en formato <strong style="color:var(--text-primary)">.txt</strong> para recuperar tu bóveda si olvidas la contraseña maestra.
-          </p>
+          <div class="settings-card" style="gap:10px;padding:13px">
+            <div>
+              <div style="font-size:0.82rem;font-weight:700;color:var(--text-primary)">Preguntas de recuperación (EN MAYÚSCULAS)</div>
+              <p class="text-xs text-muted" style="margin:3px 0 0">Sirven para recuperar tu bóveda en un único archivo .vault si olvidas la contraseña maestra. Escríbelas todas en MAYÚSCULAS.</p>
+            </div>
+            <div class="field-group">
+              <label for="create-q1" class="field-label">1. Nombre de tu primer perro *</label>
+              <input id="create-q1" type="text" required minlength="2" autocomplete="off" autocapitalize="characters" placeholder="EJ. TOBY" class="input-field" />
+            </div>
+            <div class="field-group">
+              <label for="create-q2" class="field-label">2. Marca y modelo de tu primer coche *</label>
+              <input id="create-q2" type="text" required minlength="2" autocomplete="off" autocapitalize="characters" placeholder="EJ. SEAT IBIZA" class="input-field" />
+            </div>
+            <div class="field-group">
+              <label for="create-q3" class="field-label">3. Marca de tu primera moto *</label>
+              <input id="create-q3" type="text" required minlength="2" autocomplete="off" autocapitalize="characters" placeholder="EJ. YAMAHA" class="input-field" />
+            </div>
+          </div>
 
-          <button id="btn-submit-create" type="submit" class="btn btn-primary btn-full">Crear y generar Recovery Key</button>
+          <button id="btn-submit-create" type="submit" class="btn btn-primary btn-full">Crear bóveda</button>
         </form>
       </div>
 
@@ -663,7 +698,7 @@
         </form>
       </div>
 
-      <!-- Rotación de Recovery Key -->
+      <!-- Preguntas de seguridad de recuperación -->
       <div class="settings-card">
         <div class="settings-head">
           <div class="icon-box icon-box-cyan" style="width:40px;height:40px;border-radius:12px">
@@ -672,11 +707,26 @@
             </svg>
           </div>
           <div>
-            <h3>Clave de recuperación (.txt)</h3>
-            <p>Genera una nueva Recovery Key si sospechas que tu respaldo anterior se comprometió.</p>
+            <h3>Preguntas de seguridad</h3>
+            <p id="settings-recovery-status">Permiten recuperar la bóveda sin archivo .txt aparte (respuestas en MAYÚSCULAS).</p>
           </div>
         </div>
-        <button id="btn-regenerate-recovery" type="button" class="btn btn-soft-cyan btn-sm btn-full">Regenerar clave de recuperación</button>
+        <button id="btn-toggle-change-questions" type="button" class="btn btn-soft-cyan btn-sm btn-full">Configurar / cambiar preguntas</button>
+        <form id="form-change-questions" class="hidden" style="display:flex;flex-direction:column;gap:10px;padding-top:4px">
+          <div class="field-group">
+            <label for="settings-q1" class="field-label">1. Nombre de tu primer perro (MAYÚSCULAS)</label>
+            <input id="settings-q1" type="text" required minlength="2" autocomplete="off" autocapitalize="characters" placeholder="EJ. TOBY" class="input-field" />
+          </div>
+          <div class="field-group">
+            <label for="settings-q2" class="field-label">2. Marca y modelo de tu primer coche (MAYÚSCULAS)</label>
+            <input id="settings-q2" type="text" required minlength="2" autocomplete="off" autocapitalize="characters" placeholder="EJ. SEAT IBIZA" class="input-field" />
+          </div>
+          <div class="field-group">
+            <label for="settings-q3" class="field-label">3. Marca de tu primera moto (MAYÚSCULAS)</label>
+            <input id="settings-q3" type="text" required minlength="2" autocomplete="off" autocapitalize="characters" placeholder="EJ. YAMAHA" class="input-field" />
+          </div>
+          <button id="btn-submit-change-questions" type="submit" class="btn btn-cyan btn-sm btn-full">Guardar preguntas de seguridad</button>
+        </form>
       </div>
 
       <!-- Copia de seguridad manual -->
@@ -756,7 +806,7 @@
       <div>
         <h3 style="margin:0">Nueva contraseña maestra</h3>
         <p class="text-muted" style="margin:6px 0 0">
-          Has recuperado tu bóveda mediante la <strong style="color:var(--text-primary)">Recovery Key</strong>. Establece una nueva contraseña maestra (la biometría previa se desvinculará por seguridad).
+          Has recuperado el acceso a tu bóveda. Establece una nueva contraseña maestra (la biometría previa se desvinculará por seguridad).
         </p>
       </div>
 
@@ -813,6 +863,8 @@
 
       // ==================== CONSTANTES ====================
       const PBKDF2_ITERATIONS = 600000;
+      const RECOVERY_SQ_ITERATIONS = 1000000;
+      const RECOVERY_SQ_TYPE = 'security_questions_v1';
       const VAULT_VERSION = 2; // DEK + KEK con wrapped_dek_master y wrapped_dek_recovery
       const IDB_NAME = 'VaultDroidDB_v2';
       const IDB_STORE = 'keystore';
@@ -1031,14 +1083,26 @@
         );
       }
 
-      async function wrapDekWithSecret(dek, secretText) {
+      function buildSecurityQuestionsSecret(raw1, raw2, raw3) {
+        const answers = [raw1, raw2, raw3].map((v) => String(v || '').trim().replace(/\s+/g, ' '));
+        if (answers.some((v) => v.length < 2)) {
+          throw new Error('Completa las 3 preguntas de seguridad (mín. 2 caracteres cada una).');
+        }
+        if (answers.some((v) => /[a-zñáéíóúü]/.test(v))) {
+          throw new Error('Las 3 respuestas deben escribirse obligatoriamente en MAYÚSCULAS.');
+        }
+        return `VD_SQ_V1|${answers[0]}|${answers[1]}|${answers[2]}`;
+      }
+
+      async function wrapDekWithSecret(dek, secretText, iterations = PBKDF2_ITERATIONS, extraMeta = null) {
         const salt = randomBytes(16);
         const iv = randomBytes(12);
-        const kek = await deriveKek(secretText, salt, PBKDF2_ITERATIONS);
+        const kek = await deriveKek(secretText, salt, iterations);
         const rawDek = await crypto.subtle.exportKey('raw', dek);
         const ciphertext = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, kek, rawDek);
         return {
-          iterations: PBKDF2_ITERATIONS,
+          ...(extraMeta || {}),
+          iterations,
           salt: bufToBase64(salt),
           iv: bufToBase64(iv),
           ciphertext: bufToBase64(ciphertext)
@@ -1338,6 +1402,7 @@
         }
         if (id === 'modal-settings') {
           document.getElementById('form-change-master').classList.add('hidden');
+          document.getElementById('form-change-questions').classList.add('hidden');
         }
 
         if (!fromPopState && el.dataset.dismissible === 'true' && history.state?.vaultModal === id) {
@@ -1921,6 +1986,9 @@
 
         document.getElementById('unlock-password').value = '';
         document.getElementById('recovery-key-input').value = '';
+        document.getElementById('recovery-q1').value = '';
+        document.getElementById('recovery-q2').value = '';
+        document.getElementById('recovery-q3').value = '';
         document.getElementById('search-input').value = '';
         document.getElementById('vault-screen').classList.add('hidden');
         document.getElementById('auth-screen').classList.remove('hidden');
@@ -2194,6 +2262,13 @@
         });
 
         document.getElementById('form-change-master').classList.add('hidden');
+        document.getElementById('form-change-questions').classList.add('hidden');
+        const recStatus = document.getElementById('settings-recovery-status');
+        if (state.wrappedRecovery && state.wrappedRecovery.type === RECOVERY_SQ_TYPE) {
+          recStatus.textContent = 'Activas (3 preguntas fijas en MAYÚSCULAS, 1.000.000 iter. PBKDF2).';
+        } else {
+          recStatus.textContent = 'Esta bóveda usa Recovery Key .txt antigua. Configura tus 3 preguntas aquí para migrarla.';
+        }
         refreshPwaInstallUI();
         openModal('modal-settings');
       }
@@ -2370,17 +2445,31 @@
           }
         });
 
-        // Navegar al formulario de Recovery Key
+        // Navegar al formulario de recuperación (detecta preguntas vs .txt heredado)
         document.getElementById('btn-show-recovery').addEventListener('click', () => {
+          const isQuestions = state.pendingVaultJson?.wrapped_dek_recovery?.type === RECOVERY_SQ_TYPE;
+          const qBlock = document.getElementById('recovery-questions-block');
+          const legacyBlock = document.getElementById('recovery-legacy-block');
+
+          qBlock.classList.toggle('hidden', !isQuestions);
+          legacyBlock.classList.toggle('hidden', isQuestions);
+          ['recovery-q1', 'recovery-q2', 'recovery-q3'].forEach((id) => {
+            const el = document.getElementById(id);
+            el.required = isQuestions;
+            el.value = '';
+          });
+          document.getElementById('recovery-key-input').required = !isQuestions;
+
           document.getElementById('form-unlock').classList.add('hidden');
           document.getElementById('form-recovery').classList.remove('hidden');
+          if (isQuestions) document.getElementById('recovery-q1').focus();
         });
         document.getElementById('btn-cancel-recovery').addEventListener('click', () => {
           document.getElementById('form-recovery').classList.add('hidden');
           document.getElementById('form-unlock').classList.remove('hidden');
         });
 
-        // Cargar archivo .txt de Recovery Key
+        // Cargar archivo .txt de Recovery Key (solo bóvedas antiguas)
         const recoveryTxtInput = document.getElementById('recovery-txt-input');
         document.getElementById('btn-load-recovery-txt').addEventListener('click', () => recoveryTxtInput.click());
         recoveryTxtInput.addEventListener('change', async (e) => {
@@ -2397,32 +2486,54 @@
           }
         });
 
-        // Desenvolver DEK con Recovery Key
+        // Desenvolver DEK con las 3 preguntas (en MAYÚSCULAS) o Recovery Key heredada
         document.getElementById('form-recovery').addEventListener('submit', async (e) => {
           e.preventDefault();
           const btn = document.getElementById('btn-submit-recovery');
-          const normalized = normalizeRecoveryKey(document.getElementById('recovery-key-input').value);
-          if (!normalized) {
-            showToast('Introduce una Recovery Key válida.', 'error');
+          const isQuestions = state.pendingVaultJson?.wrapped_dek_recovery?.type === RECOVERY_SQ_TYPE;
+
+          let recoverySecret = '';
+          try {
+            if (isQuestions) {
+              recoverySecret = buildSecurityQuestionsSecret(
+                document.getElementById('recovery-q1').value,
+                document.getElementById('recovery-q2').value,
+                document.getElementById('recovery-q3').value
+              );
+            } else {
+              recoverySecret = normalizeRecoveryKey(document.getElementById('recovery-key-input').value);
+              if (!recoverySecret) throw new Error('Introduce una Recovery Key válida.');
+            }
+          } catch (err) {
+            showToast(err.message, 'error');
             return;
           }
+
           btn.disabled = true;
-          btn.textContent = 'Desenvolviendo DEK...';
+          btn.textContent = 'Verificando respuestas...';
           try {
-            const dek = await unwrapDekWithSecret(state.pendingVaultJson.wrapped_dek_recovery, normalized);
+            const dek = await unwrapDekWithSecret(state.pendingVaultJson.wrapped_dek_recovery, recoverySecret);
             const data = await decryptDataWithDek(state.pendingVaultJson.data, dek);
             state.dek = dek;
             state.vaultId = state.pendingVaultJson.vaultId || generateVaultId();
             state.wrappedMaster = state.pendingVaultJson.wrapped_dek_master;
             state.wrappedRecovery = state.pendingVaultJson.wrapped_dek_recovery;
             state.vaultData = data && Array.isArray(data.entries) ? data : { entries: [] };
+            document.getElementById('recovery-q1').value = '';
+            document.getElementById('recovery-q2').value = '';
+            document.getElementById('recovery-q3').value = '';
             await loadLocalUsageStats();
             openModal('modal-reset-master');
           } catch {
-            showToast('Recovery Key incorrecta o archivo no coincidente.', 'error');
+            showToast(
+              isQuestions
+                ? 'Respuestas incorrectas. Recuerda escribirlas exactamente en MAYÚSCULAS.'
+                : 'Recovery Key incorrecta o archivo no coincidente.',
+              'error'
+            );
           } finally {
             btn.disabled = false;
-            btn.textContent = 'Desenvolver DEK y abrir';
+            btn.textContent = 'Recuperar y abrir bóveda';
           }
         });
 
@@ -2501,30 +2612,49 @@
             showToast('Las contraseñas no coinciden.', 'error');
             return;
           }
-          btn.disabled = true;
-          btn.textContent = 'Generando DEK y claves...';
+          let recoverySecret = '';
           try {
-            const recoveryKey = generateRecoveryKey();
-            const normalizedRecovery = normalizeRecoveryKey(recoveryKey);
+            recoverySecret = buildSecurityQuestionsSecret(
+              document.getElementById('create-q1').value,
+              document.getElementById('create-q2').value,
+              document.getElementById('create-q3').value
+            );
+          } catch (err) {
+            showToast(err.message, 'error');
+            return;
+          }
+
+          btn.disabled = true;
+          btn.textContent = 'Cifrando bóveda y preguntas...';
+          try {
             state.fileName = name.endsWith('.vault') ? name : `${name}.vault`;
             state.vaultId = generateVaultId();
             state.dek = await generateDek();
             state.wrappedMaster = await wrapDekWithSecret(state.dek, p1);
-            state.wrappedRecovery = await wrapDekWithSecret(state.dek, normalizedRecovery);
+            state.wrappedRecovery = await wrapDekWithSecret(
+              state.dek,
+              recoverySecret,
+              RECOVERY_SQ_ITERATIONS,
+              { type: RECOVERY_SQ_TYPE }
+            );
             state.vaultData = { entries: [] };
             state.usageStats = {};
             state.hasUnsavedChanges = true;
             await syncBiometricVaultCache();
             document.getElementById('create-password').value = '';
             document.getElementById('create-password-confirm').value = '';
+            document.getElementById('create-q1').value = '';
+            document.getElementById('create-q2').value = '';
+            document.getElementById('create-q3').value = '';
             updateStrengthMeter('create-strength', '');
+            vibrate(15);
             showVaultScreen();
-            openRecoveryShowModal(recoveryKey, 'Guarda tu Recovery Key');
+            showToast('Bóveda creada. Pulsa Guardar para respaldar tu .vault.', 'success');
           } catch (err) {
             showToast(err.message || 'Error al crear la bóveda.', 'error');
           } finally {
             btn.disabled = false;
-            btn.textContent = 'Crear y generar Recovery Key';
+            btn.textContent = 'Crear bóveda';
           }
         });
 
@@ -2873,24 +3003,55 @@
           }
         });
 
-        // Regenerar Recovery Key
-        document.getElementById('btn-regenerate-recovery').addEventListener('click', async () => {
-          const ok = await confirmDialog(
-            'Regenerar Recovery Key',
-            'Se generará una nueva clave de recuperación y la anterior dejará de funcionar en cuanto guardes el nuevo archivo .vault.',
-            'Regenerar'
-          );
-          if (!ok) return;
+        // Configurar / actualizar preguntas de seguridad desde Ajustes
+        document.getElementById('btn-toggle-change-questions').addEventListener('click', () => {
+          const form = document.getElementById('form-change-questions');
+          form.classList.toggle('hidden');
+          if (!form.classList.contains('hidden')) {
+            document.getElementById('settings-q1').focus();
+          }
+        });
+
+        document.getElementById('form-change-questions').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const btn = document.getElementById('btn-submit-change-questions');
+          let recoverySecret = '';
           try {
-            const newRecovery = generateRecoveryKey();
-            state.wrappedRecovery = await wrapDekWithSecret(state.dek, normalizeRecoveryKey(newRecovery));
+            recoverySecret = buildSecurityQuestionsSecret(
+              document.getElementById('settings-q1').value,
+              document.getElementById('settings-q2').value,
+              document.getElementById('settings-q3').value
+            );
+          } catch (err) {
+            showToast(err.message, 'error');
+            return;
+          }
+
+          btn.disabled = true;
+          btn.textContent = 'Cifrando preguntas...';
+          try {
+            state.wrappedRecovery = await wrapDekWithSecret(
+              state.dek,
+              recoverySecret,
+              RECOVERY_SQ_ITERATIONS,
+              { type: RECOVERY_SQ_TYPE }
+            );
             state.hasUnsavedChanges = true;
             updateUnsavedBadge();
             await syncBiometricVaultCache();
-            closeModal('modal-settings');
-            openRecoveryShowModal(newRecovery, 'Nueva Recovery Key generada');
+            document.getElementById('settings-q1').value = '';
+            document.getElementById('settings-q2').value = '';
+            document.getElementById('settings-q3').value = '';
+            document.getElementById('form-change-questions').classList.add('hidden');
+            document.getElementById('settings-recovery-status').textContent =
+              'Activas (3 preguntas fijas en MAYÚSCULAS, 1.000.000 iter. PBKDF2).';
+            vibrate(15);
+            showToast('Preguntas de seguridad guardadas. Recuerda pulsar Guardar para actualizar tu .vault.', 'success');
           } catch (err) {
-            showToast(err.message || 'Error al regenerar la Recovery Key.', 'error');
+            showToast(err.message || 'Error al guardar las preguntas de seguridad.', 'error');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Guardar preguntas de seguridad';
           }
         });
       });
