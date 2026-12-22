@@ -2,288 +2,252 @@
 <html lang="es" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f172a" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%231e293b'/%3E%3C/linearGradient%3E%3ClinearGradient id='accent' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cpath d='M32 10L15 17v13c0 11.4 7.3 21.8 17 24.8 9.7-3 17-13.4 17-24.8V17L32 10z' fill='%230f172a' stroke='url(%23accent)' stroke-width='3.5' stroke-linejoin='round'/%3E%3Crect x='23' y='30' width='18' height='14' rx='3.5' fill='url(%23accent)'/%3E%3Cpath d='M26.5 30v-4a5.5 5.5 0 0 1 11 0v4' fill='none' stroke='%2310b981' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='36.5' r='2.2' fill='%230f172a'/%3E%3Crect x='30.9' y='37.5' width='2.2' height='3.5' rx='1' fill='%230f172a'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%231e293b'/%3E%3C/linearGradient%3E%3ClinearGradient id='accent' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cpath d='M32 10L15 17v13c0 11.4 7.3 21.8 17 24.8 9.7-3 17-13.4 17-24.8V17L32 10z' fill='%230f172a' stroke='url(%23accent)' stroke-width='3.5' stroke-linejoin='round'/%3E%3Crect x='23' y='30' width='18' height='14' rx='3.5' fill='url(%23accent)'/%3E%3Cpath d='M26.5 30v-4a5.5 5.5 0 0 1 11 0v4' fill='none' stroke='%2310b981' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='36.5' r='2.2' fill='%230f172a'/%3E%3Crect x='30.9' y='37.5' width='2.2' height='3.5' rx='1' fill='%230f172a'/%3E%3C/svg%3E" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="VaultDroid" />
+  <meta name="description" content="Gestor de contraseñas cifrado AES-256-GCM con almacenamiento local, Recovery Key y soporte WebAuthn PRF." />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
   <title>VaultDroid — Bóveda Segura</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
-          colors: {
-            obsidian: {
-              950: '#070b14',
-              900: '#0d1424',
-              800: '#151f36',
-              700: '#1e2c4a'
-            }
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    html, body {
-      background-color: #070b14;
-      color: #f1f5f9;
-      -webkit-tap-highlight-color: transparent;
-      overscroll-behavior-y: contain;
-    }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #1e2c4a; border-radius: 9999px; }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #10b981;
-      cursor: pointer;
-      border: 2px solid #070b14;
-    }
-  </style>
 </head>
-<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-emerald-500/30 selection:text-emerald-200">
+<body>
 
-  <!-- Contenedor principal mobile-first -->
-  <div id="app" class="flex-1 flex flex-col w-full max-w-md mx-auto min-h-screen relative">
-
+  <div id="app">
     <!-- ======================== PANTALLA DE INICIO / DESBLOQUEO ======================== -->
-    <section id="auth-screen" class="flex-1 flex flex-col justify-center px-5 py-8 gap-6">
-      <div class="text-center space-y-3">
-        <div class="mx-auto w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 border border-emerald-500/30 flex items-center justify-center shadow-lg shadow-emerald-950/50">
-          <svg class="w-8 h-8 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-          </svg>
+    <section id="auth-screen" class="auth-screen">
+      <div class="auth-hero">
+        <div class="brand-emblem">
+          <img src="./icon.svg" alt="VaultDroid" width="46" height="46" />
         </div>
         <div>
-          <h1 class="text-2xl font-bold tracking-tight text-white">VaultDroid</h1>
-          <p class="text-sm text-slate-400 mt-1">DEK+KEK · AES-256-GCM · Google Drive Manual</p>
+          <h1>VaultDroid</h1>
+          <p>DEK+KEK · AES-256-GCM · Almacenamiento local</p>
         </div>
       </div>
 
-      <!-- Aviso de entorno seguro / WebAuthn -->
-      <div id="env-warning" class="hidden rounded-2xl bg-amber-500/10 border border-amber-500/30 p-3.5 text-xs text-amber-200 leading-relaxed flex gap-2.5 items-start">
-        <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z" />
-        </svg>
-        <span id="env-warning-text"></span>
-      </div>
+      <div class="auth-body">
+        <!-- Aviso de entorno seguro / WebAuthn -->
+        <div id="env-warning" class="banner-card banner-amber hidden">
+          <svg width="20" height="20" style="flex-shrink:0;margin-top:1px" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z" />
+          </svg>
+          <span id="env-warning-text"></span>
+        </div>
 
-      <!-- Desbloqueo biométrico rápido -->
-      <div id="biometric-quick-card" class="hidden rounded-3xl bg-obsidian-900 border border-emerald-500/30 p-5 space-y-3 shadow-xl shadow-black/40">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 flex items-center justify-center text-emerald-400">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
+        <!-- Banner instalar PWA (aparece cuando Chrome emite beforeinstallprompt) -->
+        <div id="pwa-install-banner" class="banner-card banner-install hidden">
+          <div class="banner-install-info">
+            <div class="icon-box icon-box-emerald" style="width:38px;height:38px;border-radius:11px">
+              <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+            </div>
+            <div style="min-width:0">
+              <div class="banner-install-title">Instalar VaultDroid</div>
+              <div class="banner-install-sub">Acceso directo y uso 100% sin conexión</div>
+            </div>
+          </div>
+          <button id="btn-install-pwa" type="button" class="btn btn-primary btn-sm">Instalar</button>
+        </div>
+
+        <!-- Acciones principales -->
+        <div id="auth-actions" style="display:flex;flex-direction:column;gap:12px">
+          <button id="btn-trigger-open" type="button" class="action-tile">
+            <div class="action-tile-left">
+              <div class="icon-box icon-box-cyan">
+                <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+                </svg>
+              </div>
+              <div style="min-width:0">
+                <div class="tile-title">Abrir archivo .vault</div>
+                <div class="tile-sub">Desde Google Drive o almacenamiento local</div>
+              </div>
+            </div>
+            <svg width="18" height="18" style="color:var(--text-muted);flex-shrink:0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
             </svg>
-          </div>
-          <div class="min-w-0 flex-1">
-            <p class="text-sm font-semibold text-white truncate">Bóveda vinculada en este dispositivo</p>
-            <p id="biometric-vault-name" class="text-xs text-slate-400 truncate">boveda.vault</p>
-          </div>
-        </div>
-        <button id="btn-biometric-unlock" type="button" class="w-full py-3.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-obsidian-950 font-semibold text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-900/40">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
-          </svg>
-          Desbloquear con huella
-        </button>
-      </div>
+          </button>
+          <input id="file-input" type="file" accept=".vault,.json,application/json" class="hidden" />
 
-      <!-- Acciones principales -->
-      <div id="auth-actions" class="space-y-3">
-        <button id="btn-trigger-open" type="button" class="w-full py-4 px-5 rounded-2xl bg-obsidian-900 hover:bg-obsidian-800 border border-slate-700/80 active:scale-[0.99] transition flex items-center justify-between text-left shadow-lg shadow-black/30">
-          <div class="flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center">
-              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
-              </svg>
+          <button id="btn-show-create" type="button" class="action-tile">
+            <div class="action-tile-left">
+              <div class="icon-box icon-box-emerald">
+                <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+              </div>
+              <div style="min-width:0">
+                <div class="tile-title">Crear nueva bóveda</div>
+                <div class="tile-sub">Genera DEK, clave maestra y Recovery Key</div>
+              </div>
             </div>
-            <div>
-              <div class="font-semibold text-white text-sm">Abrir archivo .vault</div>
-              <div class="text-xs text-slate-400">Desde Google Drive o almacenamiento local</div>
-            </div>
-          </div>
-          <svg class="w-5 h-5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
-        <input id="file-input" type="file" accept=".vault,.json,application/json" class="hidden" />
-
-        <button id="btn-show-create" type="button" class="w-full py-4 px-5 rounded-2xl bg-obsidian-900 hover:bg-obsidian-800 border border-slate-700/80 active:scale-[0.99] transition flex items-center justify-between text-left shadow-lg shadow-black/30">
-          <div class="flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
-              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-              </svg>
-            </div>
-            <div>
-              <div class="font-semibold text-white text-sm">Crear nueva bóveda</div>
-              <div class="text-xs text-slate-400">Genera DEK, clave maestra y Recovery Key</div>
-            </div>
-          </div>
-          <svg class="w-5 h-5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Formulario: Abrir con contraseña maestra -->
-      <form id="form-unlock" class="hidden rounded-3xl bg-obsidian-900 border border-slate-800 p-5 space-y-4 shadow-xl shadow-black/40">
-        <div class="flex items-center justify-between">
-          <div>
-            <h2 class="text-base font-semibold text-white">Desbloquear bóveda</h2>
-            <p id="selected-file-label" class="text-xs text-cyan-400 truncate max-w-[220px]"></p>
-          </div>
-          <button type="button" id="btn-cancel-unlock" class="text-xs text-slate-400 hover:text-white p-2 rounded-xl">Cambiar</button>
-        </div>
-
-        <div class="space-y-1.5">
-          <label for="unlock-password" class="block text-xs font-medium text-slate-300">Contraseña maestra</label>
-          <div class="relative">
-            <input id="unlock-password" type="password" required autocomplete="current-password" placeholder="Introduce tu clave maestra"
-              class="w-full rounded-2xl bg-obsidian-950 border border-slate-700 px-4 py-3.5 pr-12 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition" />
-            <button type="button" data-toggle-pass="unlock-password" class="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-slate-400 hover:text-white">
-              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <button id="btn-submit-unlock" type="submit" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-obsidian-950 font-semibold text-sm transition flex items-center justify-center gap-2">
-          <span>Descifrar bóveda</span>
-        </button>
-
-        <div class="text-center pt-1">
-          <button id="btn-show-recovery" type="button" class="text-xs font-medium text-cyan-400 hover:text-cyan-300 underline underline-offset-4">
-            ¿Olvidaste tu contraseña? Usar clave de recuperación
+            <svg width="18" height="18" style="color:var(--text-muted);flex-shrink:0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
           </button>
         </div>
-      </form>
 
-      <!-- Formulario: Recuperar acceso con Recovery Key (.txt o pegada) -->
-      <form id="form-recovery" class="hidden rounded-3xl bg-obsidian-900 border border-cyan-500/30 p-5 space-y-4 shadow-xl shadow-black/40">
-        <div class="flex items-center justify-between">
-          <div>
-            <h2 class="text-base font-semibold text-white">Recuperar bóveda</h2>
-            <p id="recovery-file-label" class="text-xs text-cyan-400 truncate max-w-[220px]"></p>
-          </div>
-          <button type="button" id="btn-cancel-recovery" class="text-xs text-slate-400 hover:text-white p-2 rounded-xl">Volver</button>
-        </div>
-
-        <p class="text-xs text-slate-400 leading-relaxed">
-          Pega tu <strong class="text-slate-200">Recovery Key</strong> o carga directamente el archivo <strong class="text-slate-200">.txt</strong> de respaldo que guardaste al crear la bóveda.
-        </p>
-
-        <button id="btn-load-recovery-txt" type="button" class="w-full py-3 px-4 rounded-2xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-300 text-xs font-semibold flex items-center justify-center gap-2 transition">
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-          </svg>
-          Cargar archivo .txt de respaldo
-        </button>
-        <input id="recovery-txt-input" type="file" accept=".txt,text/plain" class="hidden" />
-
-        <div class="space-y-1.5">
-          <label for="recovery-key-input" class="block text-xs font-medium text-slate-300">Recovery Key (Base32)</label>
-          <textarea id="recovery-key-input" rows="3" required placeholder="ABCD-EFGH-JKLM-..."
-            class="w-full rounded-2xl bg-obsidian-950 border border-slate-700 px-4 py-3 text-xs font-mono text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 resize-none uppercase tracking-wider"></textarea>
-        </div>
-
-        <button id="btn-submit-recovery" type="submit" class="w-full py-3.5 rounded-2xl bg-cyan-500 hover:bg-cyan-400 active:scale-[0.98] text-obsidian-950 font-semibold text-sm transition">
-          Desenvolver DEK y abrir
-        </button>
-      </form>
-
-      <!-- Formulario: Crear nueva bóveda -->
-      <form id="form-create" class="hidden rounded-3xl bg-obsidian-900 border border-slate-800 p-5 space-y-4 shadow-xl shadow-black/40">
-        <div class="flex items-center justify-between">
-          <h2 class="text-base font-semibold text-white">Nueva bóveda cifrada</h2>
-          <button type="button" id="btn-cancel-create" class="text-xs text-slate-400 hover:text-white p-2 rounded-xl">Volver</button>
-        </div>
-
-        <div class="space-y-1.5">
-          <label for="create-filename" class="block text-xs font-medium text-slate-300">Nombre del archivo</label>
-          <input id="create-filename" type="text" value="mi-boveda.vault" required
-            class="w-full rounded-2xl bg-obsidian-950 border border-slate-700 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
-        </div>
-
-        <div class="space-y-1.5">
-          <label for="create-password" class="block text-xs font-medium text-slate-300">Contraseña maestra (mín. 8 caracteres)</label>
-          <div class="relative">
-            <input id="create-password" type="password" minlength="8" required autocomplete="new-password" placeholder="Elige una contraseña muy segura"
-              class="w-full rounded-2xl bg-obsidian-950 border border-slate-700 px-4 py-3 pr-12 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
-            <button type="button" data-toggle-pass="create-password" class="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-slate-400 hover:text-white">
-              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+        <!-- Desbloqueo biométrico rápido (ubicado en la zona del pulgar) -->
+        <div id="biometric-quick-card" class="surface-card surface-card-emerald hidden">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="icon-box icon-box-emerald">
+              <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
               </svg>
+            </div>
+            <div style="min-width:0;flex:1">
+              <div class="tile-title truncate">Bóveda vinculada en este dispositivo</div>
+              <div id="biometric-vault-name" class="tile-sub truncate">boveda.vault</div>
+            </div>
+          </div>
+          <button id="btn-biometric-unlock" type="button" class="btn btn-primary btn-full" style="min-height:52px;font-size:0.94rem">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
+            </svg>
+            Desbloquear con huella
+          </button>
+        </div>
+
+        <!-- Formulario: Abrir con contraseña maestra -->
+        <form id="form-unlock" class="surface-card hidden">
+          <div class="form-header">
+            <div style="min-width:0">
+              <h2>Desbloquear bóveda</h2>
+              <p id="selected-file-label" class="text-xs mono-cyan truncate" style="margin:2px 0 0"></p>
+            </div>
+            <button type="button" id="btn-cancel-unlock" class="btn-ghost">Cambiar</button>
+          </div>
+
+          <div class="field-group">
+            <label for="unlock-password" class="field-label">Contraseña maestra</label>
+            <div class="input-wrap">
+              <input id="unlock-password" type="password" required autocomplete="current-password" placeholder="Introduce tu clave maestra" class="input-field has-suffix" />
+              <button type="button" data-toggle-pass="unlock-password" class="input-suffix-btn" aria-label="Mostrar u ocultar contraseña"></button>
+            </div>
+          </div>
+
+          <button id="btn-submit-unlock" type="submit" class="btn btn-primary btn-full">Descifrar bóveda</button>
+
+          <div style="text-align:center">
+            <button id="btn-show-recovery" type="button" class="btn-link">
+              ¿Olvidaste tu contraseña? Usar clave de recuperación
             </button>
           </div>
-        </div>
+        </form>
 
-        <div class="space-y-1.5">
-          <label for="create-password-confirm" class="block text-xs font-medium text-slate-300">Confirmar contraseña maestra</label>
-          <input id="create-password-confirm" type="password" minlength="8" required autocomplete="new-password" placeholder="Repite la contraseña maestra"
-            class="w-full rounded-2xl bg-obsidian-950 border border-slate-700 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
-        </div>
+        <!-- Formulario: Recuperar acceso con Recovery Key (.txt o pegada) -->
+        <form id="form-recovery" class="surface-card surface-card-cyan hidden">
+          <div class="form-header">
+            <div style="min-width:0">
+              <h2>Recuperar bóveda</h2>
+              <p id="recovery-file-label" class="text-xs mono-cyan truncate" style="margin:2px 0 0"></p>
+            </div>
+            <button type="button" id="btn-cancel-recovery" class="btn-ghost">Volver</button>
+          </div>
 
-        <p class="text-[11px] text-slate-400 leading-relaxed">
-          Al continuar se generará una <span class="text-slate-200 font-medium">Recovery Key (256 bits)</span> en formato <span class="text-slate-200 font-medium">.txt</span> para recuperar tu bóveda si olvidas la contraseña maestra.
-        </p>
+          <p class="text-muted" style="margin:0">
+            Pega tu <strong style="color:var(--text-primary)">Recovery Key</strong> o carga directamente el archivo <strong style="color:var(--text-primary)">.txt</strong> de respaldo que guardaste al crear la bóveda.
+          </p>
 
-        <button id="btn-submit-create" type="submit" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-obsidian-950 font-semibold text-sm transition">
-          Crear y generar Recovery Key
-        </button>
-      </form>
+          <button id="btn-load-recovery-txt" type="button" class="btn btn-soft-cyan btn-full">
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            Cargar archivo .txt de respaldo
+          </button>
+          <input id="recovery-txt-input" type="file" accept=".txt,text/plain" class="hidden" />
 
-      <p class="text-center text-[11px] text-slate-500">
-        DEK+KEK · PBKDF2 (600.000 iter. SHA-256) · AES-256-GCM
-      </p>
+          <div class="field-group">
+            <label for="recovery-key-input" class="field-label">Recovery Key (Base32)</label>
+            <textarea id="recovery-key-input" rows="3" required placeholder="ABCD-EFGH-JKLM-..." class="input-field mono" style="text-transform:uppercase;letter-spacing:0.06em"></textarea>
+          </div>
+
+          <button id="btn-submit-recovery" type="submit" class="btn btn-cyan btn-full">Desenvolver DEK y abrir</button>
+        </form>
+
+        <!-- Formulario: Crear nueva bóveda -->
+        <form id="form-create" class="surface-card hidden">
+          <div class="form-header">
+            <h2>Nueva bóveda cifrada</h2>
+            <button type="button" id="btn-cancel-create" class="btn-ghost">Volver</button>
+          </div>
+
+          <div class="field-group">
+            <label for="create-filename" class="field-label">Nombre del archivo</label>
+            <input id="create-filename" type="text" value="mi-boveda.vault" required class="input-field" />
+          </div>
+
+          <div class="field-group">
+            <label for="create-password" class="field-label">Contraseña maestra (mín. 8 caracteres)</label>
+            <div class="input-wrap">
+              <input id="create-password" type="password" minlength="8" required autocomplete="new-password" placeholder="Elige una contraseña muy segura" class="input-field has-suffix" />
+              <button type="button" data-toggle-pass="create-password" class="input-suffix-btn" aria-label="Mostrar u ocultar contraseña"></button>
+            </div>
+            <div id="create-strength" class="strength-meter">
+              <div class="strength-bars">
+                <div class="strength-bar"></div>
+                <div class="strength-bar"></div>
+                <div class="strength-bar"></div>
+                <div class="strength-bar"></div>
+              </div>
+              <div class="strength-label"><span>Fortaleza</span><span data-strength-text>—</span></div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="create-password-confirm" class="field-label">Confirmar contraseña maestra</label>
+            <input id="create-password-confirm" type="password" minlength="8" required autocomplete="new-password" placeholder="Repite la contraseña maestra" class="input-field" />
+          </div>
+
+          <p class="text-xs text-muted" style="margin:0">
+            Al continuar se generará una <strong style="color:var(--text-primary)">Recovery Key (256 bits)</strong> en formato <strong style="color:var(--text-primary)">.txt</strong> para recuperar tu bóveda si olvidas la contraseña maestra.
+          </p>
+
+          <button id="btn-submit-create" type="submit" class="btn btn-primary btn-full">Crear y generar Recovery Key</button>
+        </form>
+      </div>
+
+      <footer class="auth-footer">
+        <span>PBKDF2 (600.000 iter. SHA-256) · AES-256-GCM · Offline</span>
+      </footer>
     </section>
 
     <!-- ======================== PANTALLA PRINCIPAL DE LA BÓVEDA ======================== -->
-    <section id="vault-screen" class="hidden flex-1 flex flex-col">
-      <!-- Cabecera fija -->
-      <header class="sticky top-0 z-20 bg-obsidian-950/90 backdrop-blur-md border-b border-slate-800/80 px-4 pt-3 pb-3 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <h1 class="text-base font-bold text-white truncate">VaultDroid</h1>
-              <span id="unsaved-badge" class="hidden shrink-0 text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
-                Sin guardar
-              </span>
+    <section id="vault-screen" class="vault-screen hidden">
+      <header class="vault-header">
+        <div class="header-top">
+          <div class="vault-identity">
+            <div class="vault-title-row">
+              <h1>VaultDroid</h1>
+              <span id="unsaved-badge" class="badge-unsaved hidden">Sin guardar</span>
             </div>
-            <p id="active-file-name" class="text-xs text-slate-400 truncate">mi-boveda.vault</p>
+            <p id="active-file-name" class="vault-filename">mi-boveda.vault</p>
           </div>
 
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button id="btn-export-vault" type="button" title="Guardar / Exportar .vault" class="py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-semibold flex items-center gap-1.5 active:scale-95 transition">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <div class="header-actions">
+            <button id="btn-export-vault" type="button" title="Guardar o compartir .vault" class="btn-export-header">
+              <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
               </svg>
-              <span>Exportar</span>
+              <span>Guardar</span>
             </button>
 
-            <button id="btn-open-settings" type="button" title="Seguridad y recuperación" class="p-2.5 rounded-xl bg-obsidian-900 hover:bg-obsidian-800 border border-slate-700/80 text-slate-300 active:scale-95 transition">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
+            <button id="btn-open-settings" type="button" title="Seguridad y ajustes" aria-label="Seguridad y ajustes" class="icon-btn">
+              <svg width="19" height="19" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
             </button>
 
-            <button id="btn-lock-vault" type="button" title="Bloquear bóveda" class="p-2.5 rounded-xl bg-obsidian-900 hover:bg-rose-500/20 border border-slate-700/80 hover:border-rose-500/40 text-slate-300 hover:text-rose-300 active:scale-95 transition">
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <button id="btn-lock-vault" type="button" title="Bloquear bóveda" aria-label="Bloquear bóveda" class="icon-btn icon-btn-danger">
+              <svg width="19" height="19" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
               </svg>
             </button>
@@ -291,140 +255,161 @@
         </div>
 
         <!-- Buscador -->
-        <div class="relative">
-          <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
-          </svg>
-          <input id="search-input" type="search" placeholder="Buscar por título, usuario o URL..."
-            class="w-full rounded-2xl bg-obsidian-900 border border-slate-800 pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition" />
+        <div class="search-wrap">
+          <span class="search-icon">
+            <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+          </span>
+          <input id="search-input" type="search" placeholder="Buscar título, usuario, URL o notas..." class="search-input" autocomplete="off" />
+          <button id="btn-clear-search" type="button" class="search-clear-btn hidden" aria-label="Limpiar búsqueda">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
         </div>
 
-        <!-- Contador de borrado automático del portapapeles -->
-        <div id="clipboard-timer-bar" class="hidden rounded-xl bg-cyan-500/10 border border-cyan-500/30 px-3 py-2 flex items-center justify-between text-xs text-cyan-200">
-          <span>El portapapeles se limpiará en <strong id="clipboard-countdown">25</strong> s</span>
-          <button id="btn-clear-clipboard-now" type="button" class="font-semibold text-cyan-300 underline">Limpiar ya</button>
+        <!-- Filtros rápidos -->
+        <div class="filter-row">
+          <div class="filter-chips" role="tablist" aria-label="Filtrar credenciales">
+            <button type="button" class="chip is-active" data-filter="all">
+              Todas <span id="count-all" class="chip-count">0</span>
+            </button>
+            <button type="button" class="chip" data-filter="favorites">
+              ★ Favoritas <span id="count-fav" class="chip-count">0</span>
+            </button>
+            <button type="button" class="chip" data-filter="frequent">
+              Más usadas <span id="count-freq" class="chip-count">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Contador portapapeles con barra de progreso -->
+        <div id="clipboard-timer-bar" class="clipboard-bar hidden">
+          <div class="clipboard-bar-top">
+            <span>Portapapeles se limpiará en <strong id="clipboard-countdown">25</strong> s</span>
+            <button id="btn-clear-clipboard-now" type="button" style="color:var(--cyan-bright);font-weight:700;text-decoration:underline;min-height:28px;padding:0 4px">Limpiar ya</button>
+          </div>
+          <div class="clipboard-progress-track">
+            <div id="clipboard-progress-fill" class="clipboard-progress-fill"></div>
+          </div>
         </div>
       </header>
 
-      <!-- Accesos directos: 6 claves más usadas -->
-      <section id="most-used-section" class="hidden px-4 pt-3.5 pb-1">
-        <div class="flex items-center justify-between mb-2">
-          <h2 class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Más usadas · Copiar clave</h2>
-          <span class="text-[10px] text-slate-500">1 toque</span>
+      <!-- Aviso discreto cuando hay cambios reales pendientes de exportar -->
+      <div id="unsaved-banner" class="unsaved-banner hidden">
+        <span>Tienes cambios sin respaldar en tu archivo <strong>.vault</strong>.</span>
+        <button id="btn-banner-export" type="button" class="btn btn-sm" style="background:var(--amber);color:#1f1200;min-height:32px;padding:4px 10px">Guardar</button>
+      </div>
+
+      <!-- Accesos directos: claves más usadas (solo en vista Todas sin búsqueda) -->
+      <section id="most-used-section" class="most-used-section hidden">
+        <div class="section-header-mini">
+          <h2>Más usadas · Copiar clave</h2>
+          <span>1 toque</span>
         </div>
-        <div id="most-used-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        <div id="most-used-grid" class="most-used-grid"></div>
       </section>
 
       <!-- Lista de credenciales -->
-      <main id="entries-list" class="flex-1 px-4 py-4 pb-28 space-y-3 overflow-y-auto"></main>
+      <main id="entries-list" class="entries-list"></main>
 
       <!-- Estado vacío -->
-      <div id="empty-state" class="hidden flex-1 flex flex-col items-center justify-center px-6 py-12 text-center">
-        <div class="w-14 h-14 rounded-2xl bg-obsidian-900 border border-slate-800 flex items-center justify-center text-slate-500 mb-3">
-          <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-icon">
+          <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
           </svg>
         </div>
-        <p class="text-sm font-medium text-slate-300">No hay credenciales que mostrar</p>
-        <p class="text-xs text-slate-500 mt-1">Pulsa el botón + para añadir tu primera contraseña.</p>
+        <p id="empty-title" style="font-weight:600;color:#cbd5e1;font-size:0.95rem">No hay credenciales que mostrar</p>
+        <p id="empty-subtitle" class="text-muted">Pulsa el botón + para añadir tu primera contraseña.</p>
       </div>
 
-      <!-- Botón flotante para añadir -->
-      <button id="btn-add-entry" type="button" aria-label="Añadir credencial"
-        class="fixed bottom-6 right-5 z-20 w-14 h-14 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-obsidian-950 shadow-xl shadow-emerald-950/80 flex items-center justify-center transition">
-        <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-        </svg>
-      </button>
+      <!-- FAB alineado al contenedor -->
+      <div class="fab-layer">
+        <button id="btn-add-entry" type="button" class="fab-btn" aria-label="Añadir credencial">
+          <svg width="28" height="28" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+        </button>
+      </div>
     </section>
   </div>
 
-  <!-- ======================== MODAL: MOSTRAR RECOVERY KEY (.TXT) ======================== -->
-  <div id="modal-recovery-show" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="w-full max-w-md rounded-t-3xl sm:rounded-3xl bg-obsidian-900 border-t sm:border border-amber-500/40 p-5 space-y-4 shadow-2xl">
-      <div class="flex items-start gap-3">
-        <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0">
-          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
-          </svg>
+  <!-- ======================== BOTTOM SHEET: DETALLE DE CREDENCIAL ======================== -->
+  <div id="modal-detail" class="modal-backdrop hidden" data-dismissible="true">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1">
+          <div id="detail-avatar" class="avatar-badge av-0">A</div>
+          <div style="min-width:0;flex:1">
+            <h2 id="detail-title" class="truncate">Título</h2>
+            <p id="detail-meta-sub" class="text-xs text-muted truncate" style="margin:2px 0 0"></p>
+          </div>
         </div>
-        <div>
-          <h2 id="recovery-modal-title" class="text-base font-bold text-white">Guarda tu Recovery Key</h2>
-          <p class="text-xs text-amber-200/90 mt-0.5 leading-relaxed">
-            Solo se mostrará <strong>una vez</strong>. Guárdala fuera de Google Drive (USB, papel o equipo offline).
-          </p>
+        <div style="display:flex;align-items:center;gap:4px">
+          <button id="btn-detail-fav" type="button" class="icon-btn-ghost" aria-label="Marcar como favorita"></button>
+          <button id="btn-detail-edit" type="button" class="icon-btn-ghost" aria-label="Editar credencial">
+            <svg width="19" height="19" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536M9 11l6-6 3 3-6 6H9v-3z" />
+            </svg>
+          </button>
+          <button id="btn-close-detail" type="button" class="icon-btn-ghost" aria-label="Cerrar">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
         </div>
       </div>
 
-      <div class="rounded-2xl bg-obsidian-950 border border-slate-700 p-4 space-y-2">
-        <div class="flex items-center justify-between text-[11px] text-slate-400">
-          <span>Huella de la bóveda</span>
-          <span id="recovery-vault-fingerprint" class="font-mono text-cyan-300"></span>
+      <div id="detail-user-box" class="detail-box hidden">
+        <span class="detail-label">Usuario / Email</span>
+        <div class="detail-value-row">
+          <span id="detail-username" class="detail-value"></span>
+          <button id="btn-detail-copy-user" type="button" class="btn btn-soft-cyan btn-sm">Copiar</button>
         </div>
-        <div id="recovery-key-display" class="font-mono text-sm text-emerald-300 break-all leading-relaxed select-all tracking-wider text-center py-2"></div>
       </div>
 
-      <div class="grid grid-cols-2 gap-2.5">
-        <button id="btn-copy-recovery-key" type="button" class="py-3 px-3 rounded-2xl bg-obsidian-800 hover:bg-slate-700 border border-slate-600 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition">
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-          </svg>
-          Copiar clave
-        </button>
-        <button id="btn-download-recovery-txt" type="button" class="py-3 px-3 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-obsidian-950 text-xs font-semibold flex items-center justify-center gap-1.5 transition">
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-          </svg>
-          Descargar .txt
-        </button>
+      <div class="detail-box">
+        <span class="detail-label">Contraseña</span>
+        <div class="detail-value-row">
+          <span id="detail-password" class="detail-value mono">••••••••••••</span>
+          <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+            <button id="btn-detail-toggle-pass" type="button" class="icon-btn" style="width:40px;height:40px" aria-label="Mostrar u ocultar contraseña"></button>
+            <button id="btn-detail-copy-pass" type="button" class="btn btn-primary btn-sm">Copiar</button>
+          </div>
+        </div>
       </div>
 
-      <label class="flex items-start gap-2.5 p-3 rounded-2xl bg-obsidian-950 border border-slate-800 text-xs text-slate-300 cursor-pointer">
-        <input id="chk-recovery-saved" type="checkbox" class="accent-emerald-500 w-4 h-4 mt-0.5 shrink-0" />
-        <span>Confirmo que he guardado esta Recovery Key en un lugar seguro <strong>fuera de Google Drive</strong>.</span>
-      </label>
+      <div id="detail-url-box" class="detail-box hidden">
+        <span class="detail-label">Sitio web</span>
+        <div class="detail-value-row">
+          <a id="detail-url-link" href="#" target="_blank" rel="noopener noreferrer" class="detail-value truncate" style="text-decoration:underline;text-underline-offset:3px"></a>
+          <button id="btn-detail-copy-url" type="button" class="btn btn-secondary btn-sm">Copiar</button>
+        </div>
+      </div>
 
-      <button id="btn-close-recovery-show" type="button" disabled class="w-full py-3.5 rounded-2xl bg-emerald-500 disabled:bg-slate-700 disabled:text-slate-400 hover:bg-emerald-400 text-obsidian-950 text-sm font-semibold transition">
-        Continuar a mi bóveda
-      </button>
+      <div id="detail-notes-box" class="detail-box hidden">
+        <div class="field-row-between">
+          <span class="detail-label">Notas</span>
+          <button id="btn-detail-copy-notes" type="button" class="btn-ghost" style="min-height:30px;padding:2px 8px;font-size:0.74rem">Copiar</button>
+        </div>
+        <div id="detail-notes" class="detail-notes"></div>
+      </div>
+
+      <div id="detail-footer" class="text-xs text-muted" style="display:flex;justify-content:space-between;padding:0 2px"></div>
     </div>
   </div>
 
-  <!-- ======================== MODAL: DEFINIR NUEVA CONTRASEÑA TRAS RECUPERACIÓN ======================== -->
-  <div id="modal-reset-master" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-    <form id="form-reset-master" class="w-full max-w-sm rounded-3xl bg-obsidian-900 border border-cyan-500/40 p-5 space-y-4 shadow-2xl">
-      <div>
-        <h2 class="text-base font-bold text-white">Nueva contraseña maestra</h2>
-        <p class="text-xs text-slate-400 mt-1 leading-relaxed">
-          Has recuperado tu bóveda mediante la <strong class="text-slate-200">Recovery Key</strong>. Establece una nueva contraseña maestra (tu biometría previa se desvinculará por seguridad).
-        </p>
-      </div>
-
-      <div class="space-y-1.5">
-        <label for="reset-master-pass" class="block text-xs font-medium text-slate-300">Nueva contraseña maestra (mín. 8 caracteres)</label>
-        <input id="reset-master-pass" type="password" minlength="8" required autocomplete="new-password" placeholder="Nueva contraseña maestra"
-          class="w-full rounded-2xl bg-obsidian-950 border border-slate-700 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500" />
-      </div>
-
-      <div class="space-y-1.5">
-        <label for="reset-master-confirm" class="block text-xs font-medium text-slate-300">Confirmar nueva contraseña</label>
-        <input id="reset-master-confirm" type="password" minlength="8" required autocomplete="new-password" placeholder="Repite la nueva contraseña"
-          class="w-full rounded-2xl bg-obsidian-950 border border-slate-700 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500" />
-      </div>
-
-      <button type="submit" class="w-full py-3.5 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-obsidian-950 text-sm font-semibold transition">
-        Re-envolver DEK y abrir bóveda
-      </button>
-    </form>
-  </div>
-
-  <!-- ======================== MODAL: AÑADIR / EDITAR CREDENCIAL ======================== -->
-  <div id="modal-entry" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center">
-    <form id="form-entry" class="w-full max-w-md max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-obsidian-900 border-t sm:border border-slate-700/80 p-5 space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between">
-        <h2 id="modal-entry-title" class="text-base font-bold text-white">Nueva credencial</h2>
-        <button type="button" id="btn-close-entry-modal" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-obsidian-800">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <!-- ======================== BOTTOM SHEET: AÑADIR / EDITAR CREDENCIAL ======================== -->
+  <div id="modal-entry" class="modal-backdrop hidden" data-dismissible="true">
+    <form id="form-entry" class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2 id="modal-entry-title">Nueva credencial</h2>
+        <button type="button" id="btn-close-entry-modal" class="icon-btn-ghost" aria-label="Cerrar">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
@@ -432,169 +417,355 @@
 
       <input type="hidden" id="entry-id" />
 
-      <div class="space-y-1.5">
-        <label for="entry-title" class="block text-xs font-medium text-slate-300">Título / Servicio *</label>
-        <input id="entry-title" type="text" required placeholder="Ej. Google, Banco, Wi-Fi Casa"
-          class="w-full rounded-2xl bg-obsidian-950 border border-slate-700 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+      <div class="field-group">
+        <label for="entry-title" class="field-label">Título / Servicio *</label>
+        <input id="entry-title" type="text" required placeholder="Ej. Google, Banco, Wi-Fi Casa" class="input-field" />
       </div>
 
-      <div class="space-y-1.5">
-        <label for="entry-url" class="block text-xs font-medium text-slate-300">URL (opcional)</label>
-        <input id="entry-url" type="url" placeholder="https://ejemplo.com"
-          class="w-full rounded-2xl bg-obsidian-950 border border-slate-700 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+      <div class="field-group">
+        <label for="entry-username" class="field-label">Usuario / Email (opcional)</label>
+        <input id="entry-username" type="text" autocomplete="off" autocapitalize="none" placeholder="Déjalo vacío si solo guardas contraseña" class="input-field" />
       </div>
 
-      <div class="space-y-1.5">
-        <label for="entry-username" class="block text-xs font-medium text-slate-300">Usuario / Email (opcional)</label>
-        <input id="entry-username" type="text" autocomplete="off" placeholder="Déjalo vacío si solo guardas contraseña"
-          class="w-full rounded-2xl bg-obsidian-950 border border-slate-700 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
-      </div>
-
-      <div class="space-y-1.5">
-        <div class="flex items-center justify-between">
-          <label for="entry-password" class="block text-xs font-medium text-slate-300">Contraseña *</label>
-          <button type="button" id="btn-toggle-generator" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300">
+      <div class="field-group">
+        <div class="field-row-between">
+          <label for="entry-password" class="field-label">Contraseña *</label>
+          <button type="button" id="btn-toggle-generator" style="color:var(--emerald-bright);font-size:0.78rem;font-weight:600;padding:4px 6px">
             Generar segura
           </button>
         </div>
-        <div class="relative">
-          <input id="entry-password" type="password" required autocomplete="new-password" placeholder="Contraseña"
-            class="w-full rounded-2xl bg-obsidian-950 border border-slate-700 px-4 py-3 pr-12 text-sm text-white font-mono placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
-          <button type="button" data-toggle-pass="entry-password" class="absolute right-2 top-1/2 -translate-y-1/2 p-2 text-slate-400 hover:text-white">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-            </svg>
-          </button>
+        <div class="input-wrap">
+          <input id="entry-password" type="password" required autocomplete="new-password" placeholder="Contraseña" class="input-field mono has-suffix" />
+          <button type="button" data-toggle-pass="entry-password" class="input-suffix-btn" aria-label="Mostrar u ocultar contraseña"></button>
         </div>
       </div>
 
       <!-- Panel generador de contraseñas -->
-      <div id="generator-panel" class="hidden rounded-2xl bg-obsidian-950 border border-slate-800 p-4 space-y-3">
-        <div class="flex items-center justify-between text-xs">
-          <span class="text-slate-300 font-medium">Longitud: <strong id="gen-length-val" class="text-white">20</strong></span>
-          <span id="gen-entropy-badge" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300">Fuerte</span>
+      <div id="generator-panel" class="generator-box hidden">
+        <div class="field-row-between">
+          <span class="field-label">Longitud: <strong id="gen-length-val" style="color:var(--text-primary)">20</strong></span>
+          <span id="gen-entropy-badge" class="entropy-badge entropy-high">Excelente</span>
         </div>
-        <input id="gen-length" type="range" min="12" max="40" value="20" class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none" />
-        <div class="grid grid-cols-2 gap-2 text-xs text-slate-300">
-          <label class="flex items-center gap-2 p-2 rounded-xl bg-obsidian-900 border border-slate-800 cursor-pointer">
-            <input id="gen-upper" type="checkbox" checked class="accent-emerald-500 w-4 h-4" /> Mayúsculas (A-Z)
-          </label>
-          <label class="flex items-center gap-2 p-2 rounded-xl bg-obsidian-900 border border-slate-800 cursor-pointer">
-            <input id="gen-lower" type="checkbox" checked class="accent-emerald-500 w-4 h-4" /> Minúsculas (a-z)
-          </label>
-          <label class="flex items-center gap-2 p-2 rounded-xl bg-obsidian-900 border border-slate-800 cursor-pointer">
-            <input id="gen-numbers" type="checkbox" checked class="accent-emerald-500 w-4 h-4" /> Números (0-9)
-          </label>
-          <label class="flex items-center gap-2 p-2 rounded-xl bg-obsidian-900 border border-slate-800 cursor-pointer">
-            <input id="gen-symbols" type="checkbox" checked class="accent-emerald-500 w-4 h-4" /> Símbolos (!@#$...)
-          </label>
+        <input id="gen-length" type="range" min="12" max="40" value="20" />
+        <div class="check-grid">
+          <label class="check-tile"><input id="gen-upper" type="checkbox" checked /> Mayúsculas (A-Z)</label>
+          <label class="check-tile"><input id="gen-lower" type="checkbox" checked /> Minúsculas (a-z)</label>
+          <label class="check-tile"><input id="gen-numbers" type="checkbox" checked /> Números (0-9)</label>
+          <label class="check-tile"><input id="gen-symbols" type="checkbox" checked /> Símbolos (!@#...)</label>
         </div>
-        <button type="button" id="btn-run-generator" class="w-full py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-semibold transition">
-          Generar y aplicar
-        </button>
+        <button type="button" id="btn-run-generator" class="btn btn-soft-emerald btn-sm btn-full">Regenerar contraseña</button>
       </div>
 
-      <div class="space-y-1.5">
-        <label for="entry-notes" class="block text-xs font-medium text-slate-300">Notas (opcional)</label>
-        <textarea id="entry-notes" rows="2" placeholder="Códigos de recuperación, PIN, detalles..."
-          class="w-full rounded-2xl bg-obsidian-950 border border-slate-700 px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 resize-none"></textarea>
+      <div class="field-group">
+        <label for="entry-url" class="field-label">URL / Dominio (opcional)</label>
+        <input id="entry-url" type="text" inputmode="url" autocapitalize="none" autocomplete="off" placeholder="ejemplo.com o https://ejemplo.com" class="input-field" />
       </div>
 
-      <div class="flex gap-2.5 pt-1">
-        <button id="btn-delete-entry" type="button" class="hidden py-3 px-4 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-sm font-semibold transition">
-          Eliminar
-        </button>
-        <button type="submit" class="flex-1 py-3 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-obsidian-950 text-sm font-semibold transition">
-          Guardar credencial
-        </button>
+      <div class="field-group">
+        <label for="entry-notes" class="field-label">Notas (opcional)</label>
+        <textarea id="entry-notes" rows="2" placeholder="Códigos de recuperación, PIN, detalles..." class="input-field"></textarea>
+      </div>
+
+      <label class="toggle-row" style="border-top:none;padding:4px 2px">
+        <span>Marcar como favorita (★)</span>
+        <span class="switch">
+          <input id="entry-favorite" type="checkbox" />
+          <span class="switch-slider"></span>
+        </span>
+      </label>
+
+      <div class="row-gap-2" style="padding-top:4px">
+        <button id="btn-delete-entry" type="button" class="btn btn-soft-rose hidden" style="flex:0 0 auto;padding:0 18px">Eliminar</button>
+        <button type="submit" class="btn btn-primary">Guardar credencial</button>
       </div>
     </form>
   </div>
 
-  <!-- ======================== MODAL: SEGURIDAD, HUELLA Y RECOVERY KEY ======================== -->
-  <div id="modal-settings" class="hidden fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center">
-    <div class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-obsidian-900 border-t sm:border border-slate-700/80 p-5 space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between">
-        <h2 class="text-base font-bold text-white">Seguridad y recuperación</h2>
-        <button type="button" id="btn-close-settings-modal" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-obsidian-800">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <!-- ======================== BOTTOM SHEET: EXPORTAR / COMPARTIR EN DRIVE ======================== -->
+  <div id="modal-export" class="modal-backdrop hidden" data-dismissible="true">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h2>Guardar bóveda (.vault)</h2>
+        <button type="button" id="btn-close-export-modal" class="icon-btn-ghost" aria-label="Cerrar">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-muted" style="margin:0">
+        Elige cómo guardar <strong id="export-file-label" style="color:var(--text-primary)">mi-boveda.vault</strong> cifrado con AES-256-GCM.
+      </p>
+
+      <button id="btn-share-vault" type="button" class="action-tile" style="border-color:var(--emerald-border)">
+        <div class="action-tile-left">
+          <div class="icon-box icon-box-emerald">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+          </div>
+          <div>
+            <div class="tile-title">Compartir / Subir a Google Drive</div>
+            <div class="tile-sub">Abre el menú nativo de Android para subirlo directo</div>
+          </div>
+        </div>
+      </button>
+
+      <button id="btn-download-vault" type="button" class="action-tile">
+        <div class="action-tile-left">
+          <div class="icon-box icon-box-cyan">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+          </div>
+          <div>
+            <div class="tile-title">Descargar archivo .vault</div>
+            <div class="tile-sub">Guarda una copia en la carpeta Descargas</div>
+          </div>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================== BOTTOM SHEET: SEGURIDAD Y AJUSTES ======================== -->
+  <div id="modal-settings" class="modal-backdrop hidden" data-dismissible="true">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <h2>Seguridad y ajustes</h2>
+          <p class="text-xs text-muted" style="margin:2px 0 0">Vault ID: <span id="settings-vault-id" class="mono-cyan">—</span></p>
+        </div>
+        <button type="button" id="btn-close-settings-modal" class="icon-btn-ghost" aria-label="Cerrar">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
 
       <!-- Biometría WebAuthn PRF -->
-      <div class="rounded-2xl bg-obsidian-950 border border-slate-800 p-4 space-y-3">
-        <div class="flex items-start gap-3">
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+      <div class="settings-card">
+        <div class="settings-head">
+          <div class="icon-box icon-box-emerald" style="width:40px;height:40px;border-radius:12px">
+            <svg width="21" height="21" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
             </svg>
           </div>
-          <div class="space-y-1">
-            <h3 class="text-sm font-semibold text-white">Desbloqueo con huella (WebAuthn PRF)</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Envuelve tu DEK usando la salida PRF del lector biométrico de Android y la guarda cifrada en IndexedDB.
-            </p>
+          <div>
+            <h3>Desbloqueo con huella (WebAuthn PRF)</h3>
+            <p>Envuelve tu DEK con el lector biométrico y guarda la copia cifrada en IndexedDB.</p>
           </div>
         </div>
-        <p id="biometric-status-text" class="text-xs font-medium text-slate-300"></p>
-        <div class="flex gap-2">
-          <button id="btn-enable-biometric" type="button" class="flex-1 py-3 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 text-xs font-semibold transition">
-            Vincular huella
-          </button>
-          <button id="btn-remove-biometric" type="button" class="hidden flex-1 py-3 px-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-semibold transition">
-            Desvincular huella
-          </button>
+        <p id="biometric-status-text" class="text-xs" style="margin:0;color:#cbd5e1"></p>
+        <div class="row-gap-2">
+          <button id="btn-enable-biometric" type="button" class="btn btn-primary btn-sm">Vincular huella</button>
+          <button id="btn-remove-biometric" type="button" class="btn btn-soft-rose btn-sm hidden">Desvincular</button>
         </div>
+        <label id="row-auto-biometric" class="toggle-row hidden">
+          <span>Pedir huella automáticamente al abrir</span>
+          <span class="switch">
+            <input id="chk-auto-biometric" type="checkbox" />
+            <span class="switch-slider"></span>
+          </span>
+        </label>
+      </div>
+
+      <!-- Auto-bloqueo y privacidad -->
+      <div class="settings-card">
+        <div class="settings-head">
+          <div class="icon-box icon-box-amber" style="width:40px;height:40px;border-radius:12px">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <h3>Auto-bloqueo y privacidad</h3>
+            <p>Limpia la DEK de la memoria tras inactividad y oculta la pantalla al cambiar de app.</p>
+          </div>
+        </div>
+        <div id="autolock-group" class="segmented-group" role="group" aria-label="Tiempo de auto-bloqueo">
+          <button type="button" class="seg-btn" data-autolock="1">1m</button>
+          <button type="button" class="seg-btn" data-autolock="3">3m</button>
+          <button type="button" class="seg-btn" data-autolock="5">5m</button>
+          <button type="button" class="seg-btn" data-autolock="15">15m</button>
+          <button type="button" class="seg-btn" data-autolock="0">Nunca</button>
+        </div>
+        <label class="toggle-row">
+          <span>Cortina de privacidad al cambiar de app</span>
+          <span class="switch">
+            <input id="chk-privacy-curtain" type="checkbox" checked />
+            <span class="switch-slider"></span>
+          </span>
+        </label>
+      </div>
+
+      <!-- Cambiar contraseña maestra -->
+      <div class="settings-card">
+        <div class="settings-head">
+          <div class="icon-box icon-box-cyan" style="width:40px;height:40px;border-radius:12px">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          <div>
+            <h3>Contraseña maestra</h3>
+            <p>Re-envuelve tu DEK con una nueva contraseña sin necesidad de re-cifrar tus credenciales.</p>
+          </div>
+        </div>
+        <button id="btn-toggle-change-master" type="button" class="btn btn-secondary btn-sm btn-full">Cambiar contraseña maestra</button>
+        <form id="form-change-master" class="hidden" style="display:flex;flex-direction:column;gap:10px;padding-top:4px">
+          <div class="field-group">
+            <label for="change-master-current" class="field-label">Contraseña actual</label>
+            <input id="change-master-current" type="password" required autocomplete="current-password" placeholder="Contraseña maestra actual" class="input-field" />
+          </div>
+          <div class="field-group">
+            <label for="change-master-new" class="field-label">Nueva contraseña (mín. 8 caracteres)</label>
+            <input id="change-master-new" type="password" minlength="8" required autocomplete="new-password" placeholder="Nueva contraseña maestra" class="input-field" />
+            <div id="change-strength" class="strength-meter">
+              <div class="strength-bars">
+                <div class="strength-bar"></div>
+                <div class="strength-bar"></div>
+                <div class="strength-bar"></div>
+                <div class="strength-bar"></div>
+              </div>
+              <div class="strength-label"><span>Fortaleza</span><span data-strength-text>—</span></div>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="change-master-confirm" class="field-label">Confirmar nueva contraseña</label>
+            <input id="change-master-confirm" type="password" minlength="8" required autocomplete="new-password" placeholder="Repite la nueva contraseña" class="input-field" />
+          </div>
+          <button id="btn-submit-change-master" type="submit" class="btn btn-cyan btn-sm btn-full">Actualizar contraseña maestra</button>
+        </form>
       </div>
 
       <!-- Rotación de Recovery Key -->
-      <div class="rounded-2xl bg-obsidian-950 border border-slate-800 p-4 space-y-3">
-        <div class="flex items-start gap-3">
-          <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
-            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+      <div class="settings-card">
+        <div class="settings-head">
+          <div class="icon-box icon-box-cyan" style="width:40px;height:40px;border-radius:12px">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
             </svg>
           </div>
-          <div class="space-y-1">
-            <h3 class="text-sm font-semibold text-white">Clave de recuperación (.txt)</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Si sospechas que tu respaldo anterior se comprometió, genera una nueva Recovery Key. La anterior dejará de funcionar en el nuevo archivo exportado.
-            </p>
+          <div>
+            <h3>Clave de recuperación (.txt)</h3>
+            <p>Genera una nueva Recovery Key si sospechas que tu respaldo anterior se comprometió.</p>
           </div>
         </div>
-        <button id="btn-regenerate-recovery" type="button" class="w-full py-3 px-3 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-300 text-xs font-semibold transition">
-          Regenerar clave de recuperación
-        </button>
+        <button id="btn-regenerate-recovery" type="button" class="btn btn-soft-cyan btn-sm btn-full">Regenerar clave de recuperación</button>
       </div>
 
-      <div class="rounded-2xl bg-obsidian-950 border border-slate-800 p-4 text-xs text-slate-400 space-y-1.5">
-        <p class="font-semibold text-slate-200">Flujo manual con Google Drive</p>
-        <p>Pulsa <strong class="text-emerald-300">Exportar</strong> para descargar el archivo <span class="text-slate-200">.vault</span> actualizado y súbelo o sobrescríbelo en Google Drive.</p>
+      <!-- Estado PWA -->
+      <div id="settings-pwa-card" class="settings-card">
+        <div class="field-row-between">
+          <div>
+            <div style="font-size:0.86rem;font-weight:600">Aplicación instalada (PWA)</div>
+            <div id="settings-pwa-status" class="text-xs text-muted" style="margin-top:2px">Lista para uso sin conexión</div>
+          </div>
+          <button id="btn-settings-install-pwa" type="button" class="btn btn-primary btn-sm hidden">Instalar</button>
+        </div>
       </div>
     </div>
+  </div>
+
+  <!-- ======================== MODAL: MOSTRAR RECOVERY KEY (.TXT) ======================== -->
+  <div id="modal-recovery-show" class="modal-backdrop z-top hidden" data-dismissible="false">
+    <div class="sheet-panel" style="border-color:var(--amber-border)">
+      <div style="display:flex;align-items:flex-start;gap:12px">
+        <div class="icon-box icon-box-amber">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+          </svg>
+        </div>
+        <div>
+          <h2 id="recovery-modal-title" style="margin:0;font-size:1.02rem">Guarda tu Recovery Key</h2>
+          <p class="text-xs" style="margin:4px 0 0;color:#fde68a;line-height:1.45">
+            Solo se mostrará <strong>una vez</strong>. Guárdala fuera de Google Drive (USB, papel o equipo offline).
+          </p>
+        </div>
+      </div>
+
+      <div class="recovery-box">
+        <div class="field-row-between text-xs text-muted">
+          <span>Huella de la bóveda</span>
+          <span id="recovery-vault-fingerprint" class="mono-cyan"></span>
+        </div>
+        <div id="recovery-key-display" class="recovery-code"></div>
+      </div>
+
+      <div class="grid-2">
+        <button id="btn-copy-recovery-key" type="button" class="btn btn-secondary btn-sm">Copiar clave</button>
+        <button id="btn-download-recovery-txt" type="button" class="btn btn-cyan btn-sm">Descargar .txt</button>
+      </div>
+
+      <label class="check-confirm">
+        <input id="chk-recovery-saved" type="checkbox" />
+        <span>Confirmo que he guardado esta Recovery Key en un lugar seguro <strong>fuera de Google Drive</strong>.</span>
+      </label>
+
+      <button id="btn-close-recovery-show" type="button" disabled class="btn btn-primary btn-full">
+        Continuar a mi bóveda
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================== MODAL: DEFINIR NUEVA CONTRASEÑA TRAS RECUPERACIÓN ======================== -->
+  <div id="modal-reset-master" class="modal-backdrop is-centered z-top hidden" data-dismissible="false">
+    <form id="form-reset-master" class="dialog-panel" style="border-color:var(--cyan-border)">
+      <div>
+        <h3 style="margin:0">Nueva contraseña maestra</h3>
+        <p class="text-muted" style="margin:6px 0 0">
+          Has recuperado tu bóveda mediante la <strong style="color:var(--text-primary)">Recovery Key</strong>. Establece una nueva contraseña maestra (la biometría previa se desvinculará por seguridad).
+        </p>
+      </div>
+
+      <div class="field-group">
+        <label for="reset-master-pass" class="field-label">Nueva contraseña maestra (mín. 8 caracteres)</label>
+        <input id="reset-master-pass" type="password" minlength="8" required autocomplete="new-password" placeholder="Nueva contraseña maestra" class="input-field input-field-cyan" />
+        <div id="reset-strength" class="strength-meter">
+          <div class="strength-bars">
+            <div class="strength-bar"></div>
+            <div class="strength-bar"></div>
+            <div class="strength-bar"></div>
+            <div class="strength-bar"></div>
+          </div>
+          <div class="strength-label"><span>Fortaleza</span><span data-strength-text>—</span></div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="reset-master-confirm" class="field-label">Confirmar nueva contraseña</label>
+        <input id="reset-master-confirm" type="password" minlength="8" required autocomplete="new-password" placeholder="Repite la nueva contraseña" class="input-field input-field-cyan" />
+      </div>
+
+      <button type="submit" class="btn btn-cyan btn-full">Re-envolver DEK y abrir bóveda</button>
+    </form>
   </div>
 
   <!-- ======================== MODAL: CONFIRMACIÓN PERSONALIZADA ======================== -->
-  <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="w-full max-w-sm rounded-3xl bg-obsidian-900 border border-slate-700 p-5 space-y-4 shadow-2xl">
-      <h3 id="confirm-title" class="text-base font-bold text-white">Confirmar acción</h3>
-      <p id="confirm-message" class="text-sm text-slate-300 leading-relaxed"></p>
-      <div class="flex gap-2.5">
-        <button id="btn-confirm-cancel" type="button" class="flex-1 py-3 rounded-2xl bg-obsidian-800 hover:bg-slate-700 text-slate-200 text-sm font-medium transition">
-          Cancelar
-        </button>
-        <button id="btn-confirm-ok" type="button" class="flex-1 py-3 rounded-2xl bg-rose-500 hover:bg-rose-400 text-white text-sm font-semibold transition">
-          Confirmar
-        </button>
+  <div id="modal-confirm" class="modal-backdrop is-centered z-top hidden" data-dismissible="false">
+    <div class="dialog-panel">
+      <h3 id="confirm-title">Confirmar acción</h3>
+      <p id="confirm-message" class="text-muted" style="margin:0;font-size:0.86rem;color:#cbd5e1"></p>
+      <div class="row-gap-2">
+        <button id="btn-confirm-cancel" type="button" class="btn btn-secondary">Cancelar</button>
+        <button id="btn-confirm-ok" type="button" class="btn btn-danger">Confirmar</button>
       </div>
     </div>
   </div>
 
+  <!-- ======================== CORTINA DE PRIVACIDAD EN SEGUNDO PLANO ======================== -->
+  <div id="privacy-curtain" class="privacy-curtain hidden" aria-hidden="true">
+    <div class="brand-emblem">
+      <img src="./icon.svg" alt="" width="44" height="44" />
+    </div>
+    <div style="font-weight:700;font-size:1.1rem">VaultDroid protegido</div>
+    <p class="text-muted" style="margin:0">Toca para volver a la bóveda</p>
+  </div>
+
   <!-- ======================== TOAST NOTIFICACIONES ======================== -->
-  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-sm pointer-events-none space-y-2"></div>
+  <div id="toast-container" class="toast-container" role="status" aria-live="polite"></div>
 
   <script>
     (() => {
@@ -606,29 +777,70 @@
       const IDB_NAME = 'VaultDroidDB_v2';
       const IDB_STORE = 'keystore';
       const IDB_KEY = 'biometric_vault';
+      const PREFS_KEY = 'vaultdroid_prefs_v1';
       const CLIPBOARD_CLEAR_SECONDS = 25;
       const BASE32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+
+      const ICON_EYE = `<svg width="19" height="19" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>`;
+      const ICON_EYE_OFF = `<svg width="19" height="19" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.542-7a9.97 9.97 0 012.223-3.592M6.228 6.228A9.956 9.956 0 0112 5c4.478 0 8.268 2.943 9.542 7a9.97 9.97 0 01-4.132 5.411M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88"/></svg>`;
+      const ICON_STAR_EMPTY = `<svg width="19" height="19" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>`;
+      const ICON_STAR_FULL = `<svg width="19" height="19" fill="currentColor" viewBox="0 0 24 24"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>`;
+      const ICON_COPY = `<svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>`;
+      const ICON_CHECK = `<svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+
+      // ==================== PREFERENCIAS LOCALES ====================
+      function loadPrefs() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
+          return {
+            autoLockMinutes: typeof parsed.autoLockMinutes === 'number' ? parsed.autoLockMinutes : 5,
+            privacyCurtain: parsed.privacyCurtain !== false,
+            autoBiometric: !!parsed.autoBiometric
+          };
+        } catch {
+          return { autoLockMinutes: 5, privacyCurtain: true, autoBiometric: false };
+        }
+      }
+
+      function savePrefs() {
+        try {
+          localStorage.setItem(PREFS_KEY, JSON.stringify(state.prefs));
+        } catch { /* ignorar modo privado estricto */ }
+      }
 
       // ==================== ESTADO EN MEMORIA (VOLÁTIL) ====================
       const state = {
         fileName: 'mi-boveda.vault',
         vaultId: '',
-        pendingVaultJson: null,     // Archivo .vault cargado pendiente de desbloqueo
-        dek: null,                  // CryptoKey AES-256-GCM en memoria (nunca se guarda en plano)
-        wrappedMaster: null,        // { salt, iv, ciphertext, iterations }
-        wrappedRecovery: null,      // { salt, iv, ciphertext, iterations }
+        pendingVaultJson: null,
+        dek: null,
+        wrappedMaster: null,
+        wrappedRecovery: null,
         vaultData: { entries: [] },
+        usageStats: {}, // { [entryId]: { count, lastUsedAt } } guardado en IndexedDB local (no ensucia .vault)
         hasUnsavedChanges: false,
-        revealedIds: new Set(),
+        activeFilter: 'all',
+        detailEntryId: null,
+        detailPasswordRevealed: false,
         clipboardTimer: null,
         clipboardRemaining: 0,
-        activeRecoveryKeyText: ''   // Solo temporal mientras está abierto el modal de respaldo
+        autoLockTimer: null,
+        activeRecoveryKeyText: '',
+        deferredInstallPrompt: null,
+        modalStack: [],
+        prefs: loadPrefs()
       };
 
       const enc = new TextEncoder();
       const dec = new TextDecoder();
 
-      // ==================== UTILIDADES BASE64, BASE32 & ALEATORIEDAD ====================
+      // ==================== UTILIDADES ====================
+      function vibrate(ms = 12) {
+        try {
+          if (navigator.vibrate) navigator.vibrate(ms);
+        } catch { /* ignorar */ }
+      }
+
       function bufToBase64(buffer) {
         const bytes = new Uint8Array(buffer);
         let binary = '';
@@ -647,6 +859,18 @@
         return crypto.getRandomValues(new Uint8Array(length));
       }
 
+      function randomInt(max) {
+        if (max <= 1) return 0;
+        const limit = Math.floor(0x100000000 / max) * max;
+        const arr = new Uint32Array(1);
+        let val;
+        do {
+          crypto.getRandomValues(arr);
+          val = arr[0];
+        } while (val >= limit);
+        return val % max;
+      }
+
       function bytesToBase32Grouped(bytes) {
         let bits = 0;
         let value = 0;
@@ -659,9 +883,7 @@
             bits -= 5;
           }
         }
-        if (bits > 0) {
-          output += BASE32_ALPHABET[(value << (5 - bits)) & 31];
-        }
+        if (bits > 0) output += BASE32_ALPHABET[(value << (5 - bits)) & 31];
         return output.match(/.{1,4}/g).join('-');
       }
 
@@ -670,7 +892,7 @@
       }
 
       function generateRecoveryKey() {
-        return bytesToBase32Grouped(randomBytes(32)); // 256 bits de entropía
+        return bytesToBase32Grouped(randomBytes(32));
       }
 
       function generateVaultId() {
@@ -678,11 +900,72 @@
         return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('').toUpperCase();
       }
 
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, (c) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[c]));
+      }
+
+      function getAvatarClass(title) {
+        const str = String(title || '?');
+        let hash = 0;
+        for (let i = 0; i < str.length; i++) {
+          hash = ((hash << 5) - hash + str.charCodeAt(i)) | 0;
+        }
+        return `av-${Math.abs(hash) % 8}`;
+      }
+
+      function formatSafeHref(url) {
+        const clean = String(url || '').trim();
+        if (!clean) return '';
+        if (/^https?:\/\//i.test(clean)) return clean;
+        if (/^[a-z0-9.-]+\.[a-z]{2,}(\/.*)?$/i.test(clean)) return `https://${clean}`;
+        return '';
+      }
+
+      function renderColoredPasswordHtml(pw) {
+        return Array.from(String(pw || '')).map((ch) => {
+          const esc = escapeHtml(ch);
+          if (/[0-9]/.test(ch)) return `<span class="pw-digit">${esc}</span>`;
+          if (/[A-Za-z]/.test(ch)) return `<span class="pw-alpha">${esc}</span>`;
+          return `<span class="pw-symbol">${esc}</span>`;
+        }).join('');
+      }
+
+      function updateStrengthMeter(containerId, password) {
+        const root = document.getElementById(containerId);
+        if (!root) return;
+        const bars = root.querySelectorAll('.strength-bar');
+        const label = root.querySelector('[data-strength-text]');
+        const pw = String(password || '');
+
+        let score = 0;
+        if (pw.length >= 8) score++;
+        if (pw.length >= 12) score++;
+        if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) score++;
+        if (/[0-9]/.test(pw) && /[^A-Za-z0-9]/.test(pw)) score++;
+        if (pw.length === 0) score = 0;
+
+        const meta = [
+          { text: '—', color: 'var(--bg-surface-3)' },
+          { text: 'Débil', color: 'var(--rose)' },
+          { text: 'Aceptable', color: 'var(--amber)' },
+          { text: 'Buena', color: 'var(--cyan)' },
+          { text: 'Excelente', color: 'var(--emerald)' }
+        ][score];
+
+        bars.forEach((bar, idx) => {
+          bar.style.backgroundColor = idx < score ? meta.color : 'var(--bg-surface-3)';
+        });
+        label.textContent = meta.text;
+        label.style.color = score === 0 ? 'var(--text-secondary)' : meta.color;
+      }
+
       // ==================== CRIPTOGRAFÍA DEK + KEK (WEB CRYPTO API) ====================
       async function generateDek() {
         return crypto.subtle.generateKey(
           { name: 'AES-GCM', length: 256 },
-          true, // extractable solo para poder envolverla con KEK y biometría
+          true,
           ['encrypt', 'decrypt']
         );
       }
@@ -696,12 +979,7 @@
           ['deriveKey']
         );
         return crypto.subtle.deriveKey(
-          {
-            name: 'PBKDF2',
-            salt: saltBytes,
-            iterations,
-            hash: 'SHA-256'
-          },
+          { name: 'PBKDF2', salt: saltBytes, iterations, hash: 'SHA-256' },
           baseKey,
           { name: 'AES-GCM', length: 256 },
           false,
@@ -714,11 +992,7 @@
         const iv = randomBytes(12);
         const kek = await deriveKek(secretText, salt, PBKDF2_ITERATIONS);
         const rawDek = await crypto.subtle.exportKey('raw', dek);
-        const ciphertext = await crypto.subtle.encrypt(
-          { name: 'AES-GCM', iv },
-          kek,
-          rawDek
-        );
+        const ciphertext = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, kek, rawDek);
         return {
           iterations: PBKDF2_ITERATIONS,
           salt: bufToBase64(salt),
@@ -736,18 +1010,8 @@
         const ciphertext = base64ToBuf(wrappedObj.ciphertext);
         const iterations = Number(wrappedObj.iterations) || PBKDF2_ITERATIONS;
         const kek = await deriveKek(secretText, salt, iterations);
-        const rawDek = await crypto.subtle.decrypt(
-          { name: 'AES-GCM', iv },
-          kek,
-          ciphertext
-        );
-        return crypto.subtle.importKey(
-          'raw',
-          rawDek,
-          { name: 'AES-GCM', length: 256 },
-          true,
-          ['encrypt', 'decrypt']
-        );
+        const rawDek = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, kek, ciphertext);
+        return crypto.subtle.importKey('raw', rawDek, { name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
       }
 
       async function encryptDataWithDek(payloadObj, dek) {
@@ -757,20 +1021,13 @@
           dek,
           enc.encode(JSON.stringify(payloadObj))
         );
-        return {
-          iv: bufToBase64(iv),
-          ciphertext: bufToBase64(ciphertext)
-        };
+        return { iv: bufToBase64(iv), ciphertext: bufToBase64(ciphertext) };
       }
 
       async function decryptDataWithDek(dataObj, dek) {
         const iv = new Uint8Array(base64ToBuf(dataObj.iv));
         const ciphertext = base64ToBuf(dataObj.ciphertext);
-        const decrypted = await crypto.subtle.decrypt(
-          { name: 'AES-GCM', iv },
-          dek,
-          ciphertext
-        );
+        const decrypted = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, dek, ciphertext);
         return JSON.parse(dec.decode(decrypted));
       }
 
@@ -786,13 +1043,7 @@
       }
 
       async function importRawAesKey(rawBytes) {
-        return crypto.subtle.importKey(
-          'raw',
-          rawBytes.slice(0, 32),
-          { name: 'AES-GCM', length: 256 },
-          false,
-          ['encrypt', 'decrypt']
-        );
+        return crypto.subtle.importKey('raw', rawBytes.slice(0, 32), { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
       }
 
       // ==================== INDEXEDDB ====================
@@ -839,6 +1090,41 @@
         });
       }
 
+      // ==================== MÉTRICAS DE USO LOCALES (NO ENSUCIAN .VAULT) ====================
+      function getUsageKey() {
+        return `usage_${state.vaultId || 'default'}`;
+      }
+
+      async function loadLocalUsageStats() {
+        try {
+          const stored = await idbGet(getUsageKey());
+          state.usageStats = stored && typeof stored === 'object' ? stored : {};
+        } catch {
+          state.usageStats = {};
+        }
+      }
+
+      function getEntryUsage(entry) {
+        const local = state.usageStats[entry.id];
+        const legacyCount = Number(entry.usageCount) || 0;
+        const count = Math.max(local ? Number(local.count) || 0 : 0, legacyCount);
+        const lastUsedAt = (local && local.lastUsedAt) || entry.lastUsedAt || '';
+        return { count, lastUsedAt };
+      }
+
+      async function recordEntryUsage(entry) {
+        const prev = getEntryUsage(entry);
+        state.usageStats[entry.id] = {
+          count: prev.count + 1,
+          lastUsedAt: new Date().toISOString()
+        };
+        try {
+          await idbSet(getUsageKey(), state.usageStats);
+        } catch { /* ignorar fallo IDB */ }
+        renderMostUsed();
+        updateFilterCounts();
+      }
+
       // ==================== WEBAUTHN PRF (BIOMETRÍA) ====================
       function isWebAuthnAvailable() {
         return window.isSecureContext && typeof PublicKeyCredential !== 'undefined' && !!navigator.credentials;
@@ -871,15 +1157,13 @@
               userVerification: 'required',
               residentKey: 'preferred'
             },
-            extensions: {
-              prf: { eval: { first: prfSalt } }
-            }
+            extensions: { prf: { eval: { first: prfSalt } } }
           }
         });
 
         const prfResults = credential.getClientExtensionResults?.().prf;
         if (!prfResults || !prfResults.enabled) {
-          throw new Error('Este navegador/autenticador Android no admite la extensión WebAuthn PRF. Usa la contraseña maestra.');
+          throw new Error('Este navegador/autenticador Android no admite WebAuthn PRF. Usa tu contraseña maestra.');
         }
 
         let prfFirst = prfResults.results?.first;
@@ -889,9 +1173,7 @@
               challenge: randomBytes(32),
               allowCredentials: [{ id: credential.rawId, type: 'public-key' }],
               userVerification: 'required',
-              extensions: {
-                prf: { eval: { first: prfSalt } }
-              }
+              extensions: { prf: { eval: { first: prfSalt } } }
             }
           });
           prfFirst = assertion.getClientExtensionResults?.().prf?.results?.first;
@@ -904,15 +1186,12 @@
         const wrapKey = await importRawAesKey(new Uint8Array(prfFirst));
         const wrapIv = randomBytes(12);
         const rawDek = await crypto.subtle.exportKey('raw', state.dek);
-        const wrappedDek = await crypto.subtle.encrypt(
-          { name: 'AES-GCM', iv: wrapIv },
-          wrapKey,
-          rawDek
-        );
+        const wrappedDek = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: wrapIv }, wrapKey, rawDek);
 
         const vaultJson = await buildVaultFileJson();
         await idbSet(IDB_KEY, {
           fileName: state.fileName,
+          vaultId: state.vaultId,
           credentialId: bufToBase64(credential.rawId),
           prfSalt: bufToBase64(prfSalt),
           wrapIv: bufToBase64(wrapIv),
@@ -938,7 +1217,7 @@
 
         const prfFirst = assertion.getClientExtensionResults?.().prf?.results?.first;
         if (!prfFirst) {
-          throw new Error('No se recibió el valor PRF del lector de huellas. Desbloquea con tu contraseña maestra.');
+          throw new Error('No se recibió el valor PRF del lector de huellas. Usa tu contraseña maestra.');
         }
 
         const wrapKey = await importRawAesKey(new Uint8Array(prfFirst));
@@ -948,48 +1227,141 @@
           base64ToBuf(record.wrappedDek)
         );
 
-        const dek = await crypto.subtle.importKey(
-          'raw',
-          rawDek,
-          { name: 'AES-GCM', length: 256 },
-          true,
-          ['encrypt', 'decrypt']
-        );
-
+        const dek = await crypto.subtle.importKey('raw', rawDek, { name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
         const data = await decryptDataWithDek(record.vaultJson.data, dek);
 
         state.fileName = record.fileName || 'mi-boveda.vault';
-        state.vaultId = record.vaultJson.vaultId || generateVaultId();
+        state.vaultId = record.vaultJson.vaultId || record.vaultId || generateVaultId();
         state.dek = dek;
         state.wrappedMaster = record.vaultJson.wrapped_dek_master;
         state.wrappedRecovery = record.vaultJson.wrapped_dek_recovery;
         state.vaultData = data && Array.isArray(data.entries) ? data : { entries: [] };
         state.hasUnsavedChanges = false;
+        await loadLocalUsageStats();
+        vibrate(15);
         showVaultScreen();
       }
 
+      // Blindado: solo sincroniza si el vaultId coincide con la bóveda vinculada
       async function syncBiometricVaultCache() {
-        const record = await idbGet(IDB_KEY);
+        const record = await idbGet(IDB_KEY).catch(() => null);
         if (!record || !state.dek) return;
+        const linkedVaultId = record.vaultId || record.vaultJson?.vaultId;
+        if (linkedVaultId && state.vaultId && linkedVaultId !== state.vaultId) return;
         record.fileName = state.fileName;
+        record.vaultId = state.vaultId;
         record.vaultJson = await buildVaultFileJson();
         await idbSet(IDB_KEY, record);
       }
 
+      // ==================== GESTOR DE MODALES (CON BOTÓN ATRÁS ANDROID) ====================
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el || !el.classList.contains('hidden')) return;
+        el.classList.remove('hidden');
+        state.modalStack.push(id);
+        if (el.dataset.dismissible === 'true') {
+          if (history.state && history.state.vaultModal) {
+            history.replaceState({ vaultModal: id }, '');
+          } else {
+            history.pushState({ vaultModal: id }, '');
+          }
+        }
+      }
+
+      function closeModal(id, fromPopState = false) {
+        const el = document.getElementById(id);
+        if (!el || el.classList.contains('hidden')) return;
+        el.classList.add('hidden');
+        const idx = state.modalStack.lastIndexOf(id);
+        if (idx !== -1) state.modalStack.splice(idx, 1);
+
+        if (id === 'modal-detail') {
+          state.detailEntryId = null;
+          state.detailPasswordRevealed = false;
+        }
+        if (id === 'modal-settings') {
+          document.getElementById('form-change-master').classList.add('hidden');
+        }
+
+        if (!fromPopState && el.dataset.dismissible === 'true' && history.state?.vaultModal === id) {
+          history.back();
+        }
+      }
+
+      function closeAllDismissibleModals() {
+        [...state.modalStack].reverse().forEach((id) => {
+          const el = document.getElementById(id);
+          if (el && el.dataset.dismissible === 'true') closeModal(id, true);
+        });
+      }
+
+      window.addEventListener('popstate', () => {
+        const topId = state.modalStack[state.modalStack.length - 1];
+        if (!topId) return;
+        const el = document.getElementById(topId);
+        if (el && el.dataset.dismissible === 'true') {
+          closeModal(topId, true);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const topId = state.modalStack[state.modalStack.length - 1];
+        if (!topId) return;
+        const el = document.getElementById(topId);
+        if (el && el.dataset.dismissible === 'true') closeModal(topId);
+      });
+
+      // ==================== AUTO-BLOQUEO Y CORTINA DE PRIVACIDAD ====================
+      function resetAutoLockTimer() {
+        clearTimeout(state.autoLockTimer);
+        if (!state.dek || !state.prefs.autoLockMinutes) return;
+        state.autoLockTimer = setTimeout(() => {
+          if (state.dek) {
+            lockVault({ silentAutoLock: true });
+          }
+        }, state.prefs.autoLockMinutes * 60 * 1000);
+      }
+
+      ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach((evt) => {
+        window.addEventListener(evt, () => {
+          if (state.dek) resetAutoLockTimer();
+        }, { passive: true });
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        const curtain = document.getElementById('privacy-curtain');
+        if (!state.dek) {
+          curtain.classList.add('hidden');
+          return;
+        }
+        if (document.hidden) {
+          state.detailPasswordRevealed = false;
+          if (state.detailEntryId) renderDetailSheet(state.detailEntryId);
+          if (state.prefs.privacyCurtain) {
+            curtain.classList.remove('hidden');
+            curtain.setAttribute('aria-hidden', 'false');
+          }
+        }
+      });
+
+      window.addEventListener('beforeunload', (e) => {
+        if (state.dek && state.hasUnsavedChanges) {
+          e.preventDefault();
+          e.returnValue = '';
+        }
+      });
+
       // ==================== UI: TOAST & CONFIRMACIONES ====================
       function showToast(message, type = 'info') {
         const container = document.getElementById('toast-container');
-        const colors = {
-          success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-200',
-          error: 'bg-rose-950/95 border-rose-500/50 text-rose-200',
-          info: 'bg-obsidian-800/95 border-slate-600 text-slate-100'
-        };
         const el = document.createElement('div');
-        el.className = `rounded-2xl border px-4 py-3 text-xs font-medium shadow-xl backdrop-blur-md transition-all ${colors[type] || colors.info}`;
+        el.className = `toast toast-${type}`;
         el.textContent = message;
         container.appendChild(el);
         setTimeout(() => {
-          el.classList.add('opacity-0', 'translate-y-[-6px]');
+          el.classList.add('is-hiding');
           setTimeout(() => el.remove(), 220);
         }, 2800);
       }
@@ -1002,6 +1374,8 @@
           document.getElementById('btn-confirm-ok').textContent = okText;
           modal.classList.remove('hidden');
 
+          const btnOk = document.getElementById('btn-confirm-ok');
+          const btnCancel = document.getElementById('btn-confirm-cancel');
           const cleanup = (result) => {
             modal.classList.add('hidden');
             btnOk.removeEventListener('click', onOk);
@@ -1010,16 +1384,13 @@
           };
           const onOk = () => cleanup(true);
           const onCancel = () => cleanup(false);
-
-          const btnOk = document.getElementById('btn-confirm-ok');
-          const btnCancel = document.getElementById('btn-confirm-cancel');
           btnOk.addEventListener('click', onOk);
           btnCancel.addEventListener('click', onCancel);
         });
       }
 
-      // ==================== PORTAPAPELES CON BORRADO AUTOMÁTICO ====================
-      async function copyWithAutoClear(text, label) {
+      // ==================== PORTAPAPELES CON PROGRESO ====================
+      async function copyWithAutoClear(text, label, triggerBtn = null) {
         try {
           if (navigator.clipboard && window.isSecureContext) {
             await navigator.clipboard.writeText(text);
@@ -1033,8 +1404,26 @@
             document.execCommand('copy');
             ta.remove();
           }
+          vibrate(14);
           showToast(`${label} copiado. Se borrará en ${CLIPBOARD_CLEAR_SECONDS} s.`, 'success');
           startClipboardCountdown();
+
+          if (triggerBtn) {
+            if (triggerBtn.classList.contains('quick-chip')) {
+              triggerBtn.classList.add('copied-flash');
+              setTimeout(() => triggerBtn.classList.remove('copied-flash'), 900);
+            } else {
+              const origHtml = triggerBtn.dataset.origHtml || triggerBtn.innerHTML;
+              triggerBtn.dataset.origHtml = origHtml;
+              triggerBtn.classList.add('is-copied');
+              triggerBtn.innerHTML = `${ICON_CHECK} <span>Copiado</span>`;
+              clearTimeout(triggerBtn._copyTimeout);
+              triggerBtn._copyTimeout = setTimeout(() => {
+                triggerBtn.classList.remove('is-copied');
+                triggerBtn.innerHTML = origHtml;
+              }, 1400);
+            }
+          }
         } catch {
           showToast('No se pudo copiar al portapapeles.', 'error');
         }
@@ -1045,12 +1434,21 @@
         state.clipboardRemaining = CLIPBOARD_CLEAR_SECONDS;
         const bar = document.getElementById('clipboard-timer-bar');
         const label = document.getElementById('clipboard-countdown');
+        const fill = document.getElementById('clipboard-progress-fill');
+
         bar.classList.remove('hidden');
         label.textContent = state.clipboardRemaining;
+        fill.style.transition = 'none';
+        fill.style.width = '100%';
+        requestAnimationFrame(() => {
+          fill.style.transition = 'width 1s linear';
+          fill.style.width = `${((state.clipboardRemaining - 1) / CLIPBOARD_CLEAR_SECONDS) * 100}%`;
+        });
 
         state.clipboardTimer = setInterval(async () => {
           state.clipboardRemaining -= 1;
           label.textContent = Math.max(0, state.clipboardRemaining);
+          fill.style.width = `${Math.max(0, (state.clipboardRemaining - 1) / CLIPBOARD_CLEAR_SECONDS) * 100}%`;
           if (state.clipboardRemaining <= 0) {
             await clearClipboardNow();
           }
@@ -1065,31 +1463,95 @@
             await navigator.clipboard.writeText('');
           }
           showToast('Portapapeles limpiado.', 'info');
-        } catch {
-          // Ignorar si el navegador bloquea el borrado sin foco
+        } catch { /* ignorar sin foco */ }
+      }
+
+      // ==================== GENERADOR DE CONTRASEÑAS SIN SESGO ====================
+      function getGeneratorConfig() {
+        const sets = [];
+        if (document.getElementById('gen-upper').checked) sets.push('ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+        if (document.getElementById('gen-lower').checked) sets.push('abcdefghijklmnopqrstuvwxyz');
+        if (document.getElementById('gen-numbers').checked) sets.push('0123456789');
+        if (document.getElementById('gen-symbols').checked) sets.push('!@#$%^&*()-_=+[]{}|;:,.<>?');
+        return {
+          length: Number(document.getElementById('gen-length').value) || 20,
+          sets,
+          pool: sets.join('')
+        };
+      }
+
+      function updateEntropyPreview() {
+        const { length, pool } = getGeneratorConfig();
+        const badge = document.getElementById('gen-entropy-badge');
+        const entropy = pool.length > 1 ? Math.round(length * Math.log2(pool.length)) : 0;
+
+        if (entropy >= 100) {
+          badge.textContent = `Excelente (${entropy} bits)`;
+          badge.className = 'entropy-badge entropy-high';
+        } else if (entropy >= 70) {
+          badge.textContent = `Fuerte (${entropy} bits)`;
+          badge.className = 'entropy-badge entropy-mid';
+        } else {
+          badge.textContent = `Media (${entropy} bits)`;
+          badge.className = 'entropy-badge entropy-low';
         }
       }
 
-      // ==================== CONTADOR DE USO (ACCESOS DIRECTOS) ====================
-      async function recordEntryUsage(entry) {
-        entry.usageCount = (Number(entry.usageCount) || 0) + 1;
-        entry.lastUsedAt = new Date().toISOString();
-        state.hasUnsavedChanges = true;
-        updateUnsavedBadge();
-        renderMostUsed();
-        await syncBiometricVaultCache();
+      function generatePassword() {
+        const { length, sets, pool } = getGeneratorConfig();
+        updateEntropyPreview();
+        if (!pool) {
+          showToast('Selecciona al menos un tipo de carácter.', 'error');
+          return '';
+        }
+
+        // Garantiza al menos 1 carácter de cada conjunto activado
+        const chars = sets.map((set) => set[randomInt(set.length)]);
+        while (chars.length < length) {
+          chars.push(pool[randomInt(pool.length)]);
+        }
+        // Barajado Fisher-Yates criptográfico
+        for (let i = chars.length - 1; i > 0; i--) {
+          const j = randomInt(i + 1);
+          [chars[i], chars[j]] = [chars[j], chars[i]];
+        }
+        return chars.join('');
+      }
+
+      // ==================== RENDERIZADO PRINCIPAL ====================
+      function updateUnsavedBadge() {
+        const dirty = state.hasUnsavedChanges;
+        document.getElementById('unsaved-badge').classList.toggle('hidden', !dirty);
+        document.getElementById('unsaved-banner').classList.toggle('hidden', !dirty);
+        document.getElementById('btn-export-vault').classList.toggle('is-dirty', dirty);
+      }
+
+      function updateFilterCounts() {
+        const entries = state.vaultData.entries;
+        const favCount = entries.filter((e) => !!e.favorite).length;
+        const freqCount = entries.filter((e) => getEntryUsage(e).count > 0).length;
+        document.getElementById('count-all').textContent = entries.length;
+        document.getElementById('count-fav').textContent = favCount;
+        document.getElementById('count-freq').textContent = freqCount;
       }
 
       function renderMostUsed() {
         const section = document.getElementById('most-used-section');
         const grid = document.getElementById('most-used-grid');
+        const query = document.getElementById('search-input').value.trim();
+
+        if (state.activeFilter !== 'all' || query) {
+          section.classList.add('hidden');
+          return;
+        }
 
         const topEntries = [...state.vaultData.entries]
-          .filter((e) => (Number(e.usageCount) || 0) > 0)
+          .map((e) => ({ entry: e, usage: getEntryUsage(e) }))
+          .filter((item) => item.usage.count > 0)
           .sort((a, b) => {
-            const diff = (Number(b.usageCount) || 0) - (Number(a.usageCount) || 0);
+            const diff = b.usage.count - a.usage.count;
             if (diff !== 0) return diff;
-            return (b.lastUsedAt || '').localeCompare(a.lastUsedAt || '');
+            return (b.usage.lastUsedAt || '').localeCompare(a.usage.lastUsedAt || '');
           })
           .slice(0, 6);
 
@@ -1100,165 +1562,205 @@
         }
 
         section.classList.remove('hidden');
-        grid.innerHTML = topEntries.map((entry) => {
+        grid.innerHTML = topEntries.map(({ entry, usage }) => {
           const shortUser = entry.username
-            ? escapeHtml(entry.username.length > 14 ? entry.username.slice(0, 12) + '…' : entry.username)
+            ? escapeHtml(entry.username.length > 15 ? entry.username.slice(0, 13) + '…' : entry.username)
             : 'Sin usuario';
-          const count = Number(entry.usageCount) || 0;
           return `
-            <button type="button" data-quick-copy="${escapeHtml(entry.id)}"
-              class="text-left rounded-2xl bg-obsidian-900 hover:bg-obsidian-800 active:scale-[0.96] border border-slate-800 hover:border-emerald-500/40 p-2.5 transition flex flex-col justify-between gap-1.5 shadow-sm shadow-black/30">
-              <div class="flex items-start justify-between gap-1">
-                <span class="text-xs font-semibold text-white truncate leading-tight">${escapeHtml(entry.title)}</span>
-                <span class="shrink-0 text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300">${count}</span>
+            <button type="button" data-quick-copy="${escapeHtml(entry.id)}" class="quick-chip">
+              <div class="quick-chip-top">
+                <span class="quick-chip-title">${escapeHtml(entry.title)}</span>
+                <span class="quick-chip-count">${usage.count}</span>
               </div>
-              <div class="flex items-center justify-between gap-1">
-                <span class="text-[10px] text-slate-400 truncate">${shortUser}</span>
-                <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                </svg>
+              <div class="quick-chip-bottom">
+                <span class="quick-chip-user">${shortUser}</span>
+                <span style="color:var(--emerald-bright);display:flex">${ICON_COPY}</span>
               </div>
             </button>
           `;
         }).join('');
       }
 
-      // ==================== GENERADOR DE CONTRASEÑAS ====================
-      function calculateEntropy(length, poolSize) {
-        if (poolSize <= 1) return 0;
-        return Math.round(length * Math.log2(poolSize));
-      }
-
-      function generatePassword() {
-        const length = Number(document.getElementById('gen-length').value);
-        const useUpper = document.getElementById('gen-upper').checked;
-        const useLower = document.getElementById('gen-lower').checked;
-        const useNumbers = document.getElementById('gen-numbers').checked;
-        const useSymbols = document.getElementById('gen-symbols').checked;
-
-        let pool = '';
-        if (useUpper) pool += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-        if (useLower) pool += 'abcdefghijklmnopqrstuvwxyz';
-        if (useNumbers) pool += '0123456789';
-        if (useSymbols) pool += '!@#$%^&*()-_=+[]{}|;:,.<>?';
-
-        if (!pool) {
-          showToast('Selecciona al menos un tipo de carácter.', 'error');
-          return '';
-        }
-
-        const arr = new Uint32Array(length);
-        crypto.getRandomValues(arr);
-        let result = '';
-        for (let i = 0; i < length; i++) {
-          result += pool[arr[i] % pool.length];
-        }
-
-        const entropy = calculateEntropy(length, pool.length);
-        const badge = document.getElementById('gen-entropy-badge');
-        if (entropy >= 100) {
-          badge.textContent = `Excelente (${entropy} bits)`;
-          badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300';
-        } else if (entropy >= 70) {
-          badge.textContent = `Fuerte (${entropy} bits)`;
-          badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-semibold bg-cyan-500/20 text-cyan-300';
-        } else {
-          badge.textContent = `Media (${entropy} bits)`;
-          badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/20 text-amber-300';
-        }
-        return result;
-      }
-
-      // ==================== RENDERIZADO PRINCIPAL ====================
-      function escapeHtml(str) {
-        return String(str || '').replace(/[&<>"']/g, (c) => ({
-          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-        }[c]));
-      }
-
-      function updateUnsavedBadge() {
-        document.getElementById('unsaved-badge').classList.toggle('hidden', !state.hasUnsavedChanges);
-      }
-
       function renderEntries() {
         const listEl = document.getElementById('entries-list');
         const emptyEl = document.getElementById('empty-state');
+        const emptyTitle = document.getElementById('empty-title');
+        const emptySub = document.getElementById('empty-subtitle');
         const query = document.getElementById('search-input').value.trim().toLowerCase();
 
+        document.getElementById('btn-clear-search').classList.toggle('hidden', !query);
+        updateFilterCounts();
         renderMostUsed();
 
-        const filtered = state.vaultData.entries
-          .filter((e) => {
-            if (!query) return true;
-            return (
-              (e.title || '').toLowerCase().includes(query) ||
-              (e.username || '').toLowerCase().includes(query) ||
-              (e.url || '').toLowerCase().includes(query)
-            );
-          })
-          .sort((a, b) => (a.title || '').localeCompare(b.title || '', 'es'));
+        let filtered = state.vaultData.entries.filter((e) => {
+          if (state.activeFilter === 'favorites' && !e.favorite) return false;
+          if (state.activeFilter === 'frequent' && getEntryUsage(e).count === 0) return false;
+          if (!query) return true;
+          return (
+            (e.title || '').toLowerCase().includes(query) ||
+            (e.username || '').toLowerCase().includes(query) ||
+            (e.url || '').toLowerCase().includes(query) ||
+            (e.notes || '').toLowerCase().includes(query)
+          );
+        });
+
+        if (state.activeFilter === 'frequent') {
+          filtered.sort((a, b) => {
+            const ua = getEntryUsage(a);
+            const ub = getEntryUsage(b);
+            if (ub.count !== ua.count) return ub.count - ua.count;
+            return (ub.lastUsedAt || '').localeCompare(ua.lastUsedAt || '');
+          });
+        } else {
+          filtered.sort((a, b) => {
+            if (!!b.favorite !== !!a.favorite) return b.favorite ? 1 : -1;
+            return (a.title || '').localeCompare(b.title || '', 'es');
+          });
+        }
 
         if (filtered.length === 0) {
           listEl.innerHTML = '';
           emptyEl.classList.remove('hidden');
+          if (query) {
+            emptyTitle.textContent = 'Sin resultados';
+            emptySub.textContent = `No se encontraron credenciales para "${query}".`;
+          } else if (state.activeFilter === 'favorites') {
+            emptyTitle.textContent = 'Aún no tienes favoritas';
+            emptySub.textContent = 'Pulsa la estrella ★ en cualquier credencial para fijarla aquí.';
+          } else if (state.activeFilter === 'frequent') {
+            emptyTitle.textContent = 'Sin historial de uso';
+            emptySub.textContent = 'Tus contraseñas más copiadas aparecerán aquí automáticamente.';
+          } else {
+            emptyTitle.textContent = 'Tu bóveda está vacía';
+            emptySub.textContent = 'Pulsa el botón + para añadir tu primera contraseña.';
+          }
           return;
         }
 
         emptyEl.classList.add('hidden');
         listEl.innerHTML = filtered.map((entry) => {
-          const isRevealed = state.revealedIds.has(entry.id);
-          const displayPass = isRevealed ? escapeHtml(entry.password) : '••••••••••••';
           const initial = escapeHtml((entry.title || '?').charAt(0).toUpperCase());
-          const updatedDate = entry.updatedAt ? new Date(entry.updatedAt).toLocaleDateString('es-ES') : '';
+          const avClass = getAvatarClass(entry.title);
+          const hasNotes = !!(entry.notes && entry.notes.trim());
+          const hasUrl = !!(entry.url && entry.url.trim());
+          const subtitle = entry.username
+            ? `<p class="entry-subtitle">${escapeHtml(entry.username)}</p>`
+            : `<p class="entry-subtitle is-empty">${hasUrl ? escapeHtml(entry.url) : 'Sin usuario'}</p>`;
+
+          const metaBits = [];
+          if (hasUrl && entry.username) metaBits.push(escapeHtml(entry.url.replace(/^https?:\/\//i, '').split('/')[0]));
+          if (hasNotes) metaBits.push('Notas');
 
           return `
-            <article class="rounded-2xl bg-obsidian-900 border border-slate-800/90 p-4 space-y-3 shadow-md shadow-black/25">
-              <div class="flex items-start justify-between gap-3">
-                <div class="flex items-center gap-3 min-w-0">
-                  <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500/20 to-cyan-500/15 border border-emerald-500/20 flex items-center justify-center text-emerald-300 font-bold text-sm shrink-0">
-                    ${initial}
+            <article class="entry-card">
+              <button type="button" data-action="detail" data-id="${escapeHtml(entry.id)}" class="entry-main-tap">
+                <div class="avatar-badge ${avClass}">${initial}</div>
+                <div class="entry-meta">
+                  <div class="entry-title-line">
+                    <h3 class="entry-title">${escapeHtml(entry.title)}</h3>
+                    ${entry.favorite ? `<span class="star-indicator" aria-label="Favorita">${ICON_STAR_FULL.replace('width="19" height="19"', 'width="14" height="14"')}</span>` : ''}
                   </div>
-                  <div class="min-w-0">
-                    <h3 class="font-semibold text-white text-sm truncate">${escapeHtml(entry.title)}</h3>
-                    ${entry.username ? `<p class="text-xs text-slate-400 truncate">${escapeHtml(entry.username)}</p>` : `<p class="text-[11px] text-slate-500 italic">Sin usuario</p>`}
-                  </div>
+                  ${subtitle}
+                  ${metaBits.length ? `<div class="entry-tags">${metaBits.join(' · ')}</div>` : ''}
                 </div>
-                <button type="button" data-action="edit" data-id="${escapeHtml(entry.id)}" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-obsidian-800 shrink-0" aria-label="Editar">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536M9 11l6-6 3 3-6 6H9v-3z" />
-                  </svg>
+                <svg class="entry-chevron" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+
+              <div class="entry-actions-row">
+                <button type="button" data-action="copy-pass" data-id="${escapeHtml(entry.id)}" class="btn-copy-pill btn-copy-pass">
+                  ${ICON_COPY} <span>Copiar clave</span>
+                </button>
+                ${entry.username ? `
+                  <button type="button" data-action="copy-user" data-id="${escapeHtml(entry.id)}" class="btn-copy-pill btn-copy-user">
+                    ${ICON_COPY} <span>Usuario</span>
+                  </button>
+                ` : ''}
+                <button type="button" data-action="toggle-fav" data-id="${escapeHtml(entry.id)}" class="btn-star-card ${entry.favorite ? 'is-fav' : ''}" aria-label="Alternar favorita">
+                  ${entry.favorite ? ICON_STAR_FULL : ICON_STAR_EMPTY}
                 </button>
               </div>
-
-              <div class="rounded-xl bg-obsidian-950 border border-slate-800/80 px-3 py-2 flex items-center justify-between gap-2">
-                <span class="font-mono text-xs ${isRevealed ? 'text-emerald-300' : 'text-slate-500'} truncate">${displayPass}</span>
-                <div class="flex items-center gap-1 shrink-0">
-                  <button type="button" data-action="toggle-reveal" data-id="${escapeHtml(entry.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-obsidian-800" title="${isRevealed ? 'Ocultar' : 'Mostrar'}">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                    </svg>
-                  </button>
-                  <button type="button" data-action="copy-pass" data-id="${escapeHtml(entry.id)}" class="py-1 px-2.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-[11px] font-semibold">
-                    Clave
-                  </button>
-                  ${entry.username ? `
-                    <button type="button" data-action="copy-user" data-id="${escapeHtml(entry.id)}" class="py-1 px-2.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 text-[11px] font-semibold">
-                      Usuario
-                    </button>
-                  ` : ''}
-                </div>
-              </div>
-
-              ${(entry.url || entry.notes || updatedDate) ? `
-                <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500 pt-0.5">
-                  <span class="truncate">${entry.url ? escapeHtml(entry.url) : (entry.notes ? escapeHtml(entry.notes) : '')}</span>
-                  <span class="shrink-0">${updatedDate}</span>
-                </div>
-              ` : ''}
             </article>
           `;
         }).join('');
+      }
+
+      // ==================== DETALLE DE CREDENCIAL ====================
+      function renderDetailSheet(entryId) {
+        const entry = state.vaultData.entries.find((item) => item.id === entryId);
+        if (!entry) return;
+        state.detailEntryId = entryId;
+
+        const av = document.getElementById('detail-avatar');
+        av.className = `avatar-badge ${getAvatarClass(entry.title)}`;
+        av.textContent = (entry.title || '?').charAt(0).toUpperCase();
+
+        document.getElementById('detail-title').textContent = entry.title;
+        const usage = getEntryUsage(entry);
+        document.getElementById('detail-meta-sub').textContent = usage.count > 0
+          ? `Usada ${usage.count} ${usage.count === 1 ? 'vez' : 'veces'} en este dispositivo`
+          : 'Sin usos registrados';
+
+        const favBtn = document.getElementById('btn-detail-fav');
+        favBtn.innerHTML = entry.favorite ? ICON_STAR_FULL : ICON_STAR_EMPTY;
+        favBtn.style.color = entry.favorite ? 'var(--amber-bright)' : 'var(--text-secondary)';
+
+        // Usuario
+        const userBox = document.getElementById('detail-user-box');
+        if (entry.username) {
+          userBox.classList.remove('hidden');
+          document.getElementById('detail-username').textContent = entry.username;
+        } else {
+          userBox.classList.add('hidden');
+        }
+
+        // Contraseña con coloreado sintáctico cuando está revelada
+        const pwEl = document.getElementById('detail-password');
+        const toggleBtn = document.getElementById('btn-detail-toggle-pass');
+        if (state.detailPasswordRevealed) {
+          pwEl.innerHTML = renderColoredPasswordHtml(entry.password);
+          toggleBtn.innerHTML = ICON_EYE_OFF;
+        } else {
+          pwEl.textContent = '••••••••••••';
+          toggleBtn.innerHTML = ICON_EYE;
+        }
+
+        // URL clicable
+        const urlBox = document.getElementById('detail-url-box');
+        if (entry.url && entry.url.trim()) {
+          urlBox.classList.remove('hidden');
+          const link = document.getElementById('detail-url-link');
+          const href = formatSafeHref(entry.url);
+          link.textContent = entry.url.trim();
+          if (href) {
+            link.href = href;
+            link.style.pointerEvents = 'auto';
+          } else {
+            link.removeAttribute('href');
+            link.style.pointerEvents = 'none';
+          }
+        } else {
+          urlBox.classList.add('hidden');
+        }
+
+        // Notas
+        const notesBox = document.getElementById('detail-notes-box');
+        if (entry.notes && entry.notes.trim()) {
+          notesBox.classList.remove('hidden');
+          document.getElementById('detail-notes').textContent = entry.notes;
+        } else {
+          notesBox.classList.add('hidden');
+        }
+
+        const updatedDate = entry.updatedAt ? new Date(entry.updatedAt).toLocaleString('es-ES') : '—';
+        document.getElementById('detail-footer').textContent = `Última actualización: ${updatedDate}`;
+      }
+
+      function openDetailSheet(entryId) {
+        state.detailPasswordRevealed = false;
+        renderDetailSheet(entryId);
+        openModal('modal-detail');
       }
 
       // ==================== MODAL RECOVERY KEY (.TXT) ====================
@@ -1269,7 +1771,7 @@
         document.getElementById('recovery-key-display').textContent = recoveryKey;
         document.getElementById('chk-recovery-saved').checked = false;
         document.getElementById('btn-close-recovery-show').disabled = true;
-        document.getElementById('modal-recovery-show').classList.remove('hidden');
+        openModal('modal-recovery-show');
       }
 
       function downloadRecoveryTxt() {
@@ -1308,7 +1810,6 @@
       }
 
       function extractRecoveryKeyFromTxt(text) {
-        // Busca una secuencia Base32 separada por guiones tras la etiqueta RECOVERY KEY:
         const match = text.match(/RECOVERY KEY:\s*([\s\S]*?)(?:\n\s*\n|$)/i);
         if (match && match[1]) {
           const cleaned = match[1].replace(/\s+/g, '');
@@ -1318,17 +1819,22 @@
         return fallback ? fallback[0].toUpperCase() : text.trim();
       }
 
-      // ==================== NAVEGACIÓN & EXPORTACIÓN ====================
+      // ==================== NAVEGACIÓN & EXPORTACIÓN (WEB SHARE + DOWNLOAD) ====================
       function showVaultScreen() {
         document.getElementById('auth-screen').classList.add('hidden');
         document.getElementById('vault-screen').classList.remove('hidden');
         document.getElementById('active-file-name').textContent = state.fileName;
+        state.activeFilter = 'all';
+        document.querySelectorAll('.chip[data-filter]').forEach((c) => {
+          c.classList.toggle('is-active', c.dataset.filter === 'all');
+        });
         updateUnsavedBadge();
         renderEntries();
+        resetAutoLockTimer();
       }
 
-      async function lockVault() {
-        if (state.hasUnsavedChanges) {
+      async function lockVault({ silentAutoLock = false } = {}) {
+        if (!silentAutoLock && state.hasUnsavedChanges) {
           const ok = await confirmDialog(
             'Cambios sin guardar',
             'Tienes cambios que aún no has exportado a tu archivo .vault para Google Drive. ¿Seguro que quieres bloquear ahora?',
@@ -1336,14 +1842,21 @@
           );
           if (!ok) return;
         }
+        clearTimeout(state.autoLockTimer);
+        closeAllDismissibleModals();
+        document.getElementById('privacy-curtain').classList.add('hidden');
+
         state.dek = null;
         state.wrappedMaster = null;
         state.wrappedRecovery = null;
         state.vaultData = { entries: [] };
+        state.usageStats = {};
         state.pendingVaultJson = null;
         state.hasUnsavedChanges = false;
         state.activeRecoveryKeyText = '';
-        state.revealedIds.clear();
+        state.detailEntryId = null;
+        state.detailPasswordRevealed = false;
+
         document.getElementById('unlock-password').value = '';
         document.getElementById('recovery-key-input').value = '';
         document.getElementById('search-input').value = '';
@@ -1354,7 +1867,13 @@
         document.getElementById('form-create').classList.add('hidden');
         document.getElementById('auth-actions').classList.remove('hidden');
         await refreshBiometricCard();
-        showToast('Bóveda bloqueada y memoria limpiada.', 'info');
+
+        showToast(
+          silentAutoLock
+            ? 'Bóveda bloqueada automáticamente por inactividad.'
+            : 'Bóveda bloqueada y memoria limpiada.',
+          'info'
+        );
       }
 
       async function refreshBiometricCard() {
@@ -1363,19 +1882,34 @@
         if (record && isWebAuthnAvailable()) {
           document.getElementById('biometric-vault-name').textContent = record.fileName || 'boveda.vault';
           card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
+          return record;
+        }
+        card.classList.add('hidden');
+        return null;
+      }
+
+      function getNormalizedVaultFilename() {
+        return state.fileName.endsWith('.vault') ? state.fileName : `${state.fileName}.vault`;
+      }
+
+      function canUseNativeFileShare() {
+        if (!navigator.share || !navigator.canShare || typeof File === 'undefined') return false;
+        try {
+          const testFile = new File(['{}'], 'test.vault', { type: 'application/json' });
+          return navigator.canShare({ files: [testFile] });
+        } catch {
+          return false;
         }
       }
 
-      async function exportVaultFile() {
+      async function downloadVaultFile() {
         try {
           const vaultJson = await buildVaultFileJson();
           const blob = new Blob([JSON.stringify(vaultJson, null, 2)], { type: 'application/json' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = state.fileName.endsWith('.vault') ? state.fileName : `${state.fileName}.vault`;
+          a.download = getNormalizedVaultFilename();
           document.body.appendChild(a);
           a.click();
           a.remove();
@@ -1384,15 +1918,48 @@
           state.hasUnsavedChanges = false;
           updateUnsavedBadge();
           await syncBiometricVaultCache();
+          closeModal('modal-export');
+          vibrate(15);
           showToast('Archivo .vault descargado. Guárdalo en Google Drive.', 'success');
         } catch (err) {
           showToast(err.message || 'Error al cifrar y exportar.', 'error');
         }
       }
 
+      async function shareVaultFile() {
+        try {
+          const vaultJson = await buildVaultFileJson();
+          const filename = getNormalizedVaultFilename();
+          const file = new File([JSON.stringify(vaultJson, null, 2)], filename, { type: 'application/json' });
+          await navigator.share({
+            files: [file],
+            title: filename,
+            text: 'Respaldo cifrado VaultDroid (.vault)'
+          });
+          state.hasUnsavedChanges = false;
+          updateUnsavedBadge();
+          await syncBiometricVaultCache();
+          closeModal('modal-export');
+          vibrate(15);
+          showToast('Archivo .vault compartido correctamente.', 'success');
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+          showToast('No se pudo abrir el menú compartir. Descargando archivo...', 'info');
+          await downloadVaultFile();
+        }
+      }
+
+      function handleExportTrigger() {
+        if (canUseNativeFileShare()) {
+          document.getElementById('export-file-label').textContent = getNormalizedVaultFilename();
+          openModal('modal-export');
+        } else {
+          downloadVaultFile();
+        }
+      }
+
       // ==================== MODALES: CREDENCIAL & AJUSTES ====================
       function openEntryModal(entry = null) {
-        const modal = document.getElementById('modal-entry');
         const isEdit = !!entry;
         document.getElementById('modal-entry-title').textContent = isEdit ? 'Editar credencial' : 'Nueva credencial';
         document.getElementById('entry-id').value = isEdit ? entry.id : '';
@@ -1401,66 +1968,192 @@
         document.getElementById('entry-username').value = isEdit ? (entry.username || '') : '';
         document.getElementById('entry-password').value = isEdit ? (entry.password || '') : '';
         document.getElementById('entry-password').type = 'password';
+        syncPasswordToggleIcon('entry-password');
         document.getElementById('entry-notes').value = isEdit ? (entry.notes || '') : '';
+        document.getElementById('entry-favorite').checked = isEdit ? !!entry.favorite : false;
         document.getElementById('btn-delete-entry').classList.toggle('hidden', !isEdit);
         document.getElementById('generator-panel').classList.add('hidden');
-        modal.classList.remove('hidden');
+        updateEntropyPreview();
+        openModal('modal-entry');
       }
 
-      function closeEntryModal() {
-        document.getElementById('modal-entry').classList.add('hidden');
+      function syncPasswordToggleIcon(inputId) {
+        const input = document.getElementById(inputId);
+        const btn = document.querySelector(`[data-toggle-pass="${inputId}"]`);
+        if (input && btn) {
+          btn.innerHTML = input.type === 'password' ? ICON_EYE : ICON_EYE_OFF;
+        }
+      }
+
+      function refreshPwaInstallUI() {
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        const authBanner = document.getElementById('pwa-install-banner');
+        const settingsBtn = document.getElementById('btn-settings-install-pwa');
+        const settingsStatus = document.getElementById('settings-pwa-status');
+
+        if (isStandalone) {
+          authBanner.classList.add('hidden');
+          settingsBtn.classList.add('hidden');
+          settingsStatus.textContent = 'Instalada en este dispositivo · Modo offline activo';
+        } else if (state.deferredInstallPrompt) {
+          authBanner.classList.remove('hidden');
+          settingsBtn.classList.remove('hidden');
+          settingsStatus.textContent = 'Disponible para instalar en pantalla de inicio';
+        } else {
+          authBanner.classList.add('hidden');
+          settingsBtn.classList.add('hidden');
+          settingsStatus.textContent = 'Usa el menú de Chrome (⋮) → "Instalar aplicación"';
+        }
+      }
+
+      async function promptPwaInstall() {
+        if (!state.deferredInstallPrompt) return;
+        const promptEvt = state.deferredInstallPrompt;
+        promptEvt.prompt();
+        const choice = await promptEvt.userChoice.catch(() => null);
+        if (choice && choice.outcome === 'accepted') {
+          showToast('Instalando VaultDroid...', 'success');
+        }
+        state.deferredInstallPrompt = null;
+        refreshPwaInstallUI();
       }
 
       async function openSettingsModal() {
-        const modal = document.getElementById('modal-settings');
         const status = document.getElementById('biometric-status-text');
         const btnEnable = document.getElementById('btn-enable-biometric');
         const btnRemove = document.getElementById('btn-remove-biometric');
+        const rowAutoBio = document.getElementById('row-auto-biometric');
+
+        document.getElementById('settings-vault-id').textContent = state.vaultId || 'N/A';
 
         if (!isWebAuthnAvailable()) {
           status.textContent = 'WebAuthn no está disponible en este entorno (requiere HTTPS y navegador compatible en Android).';
           btnEnable.classList.add('hidden');
           btnRemove.classList.add('hidden');
+          rowAutoBio.classList.add('hidden');
         } else {
           const record = await idbGet(IDB_KEY).catch(() => null);
           if (record) {
-            status.textContent = `Huella vinculada para "${record.fileName}".`;
-            btnEnable.textContent = 'Re-vincular huella';
+            const sameVault = !record.vaultId || record.vaultId === state.vaultId;
+            status.textContent = sameVault
+              ? `Huella vinculada para "${record.fileName}".`
+              : `Huella vinculada actualmente a otra bóveda ("${record.fileName}").`;
+            btnEnable.textContent = sameVault ? 'Re-vincular huella' : 'Vincular esta bóveda';
             btnEnable.classList.remove('hidden');
             btnRemove.classList.remove('hidden');
+            rowAutoBio.classList.remove('hidden');
           } else {
             status.textContent = 'Aún no has vinculado el lector de huellas en este dispositivo.';
             btnEnable.textContent = 'Vincular huella';
             btnEnable.classList.remove('hidden');
             btnRemove.classList.add('hidden');
+            rowAutoBio.classList.add('hidden');
           }
         }
-        modal.classList.remove('hidden');
+
+        // Sincronizar preferencias en UI
+        document.getElementById('chk-auto-biometric').checked = state.prefs.autoBiometric;
+        document.getElementById('chk-privacy-curtain').checked = state.prefs.privacyCurtain;
+        document.querySelectorAll('#autolock-group .seg-btn').forEach((btn) => {
+          btn.classList.toggle('is-active', Number(btn.dataset.autolock) === state.prefs.autoLockMinutes);
+        });
+
+        document.getElementById('form-change-master').classList.add('hidden');
+        refreshPwaInstallUI();
+        openModal('modal-settings');
       }
+
+      // ==================== REGISTRO DE SERVICE WORKER Y EVENTOS PWA ====================
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js', { scope: './' })
+            .then((reg) => {
+              reg.addEventListener('updatefound', () => {
+                const worker = reg.installing;
+                if (!worker) return;
+                worker.addEventListener('statechange', () => {
+                  if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+                    showToast('Nueva versión lista. Se aplicará al recargar.', 'info');
+                  }
+                });
+              });
+            })
+            .catch(() => { /* ignorar en file:// */ });
+        });
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        state.deferredInstallPrompt = e;
+        refreshPwaInstallUI();
+      });
+
+      window.addEventListener('appinstalled', () => {
+        state.deferredInstallPrompt = null;
+        refreshPwaInstallUI();
+        showToast('VaultDroid instalada correctamente.', 'success');
+      });
 
       // ==================== EVENT LISTENERS ====================
       document.addEventListener('DOMContentLoaded', async () => {
+        // Inicializar iconos de ojo en campos de contraseña
+        document.querySelectorAll('[data-toggle-pass]').forEach((btn) => {
+          syncPasswordToggleIcon(btn.dataset.togglePass);
+          btn.addEventListener('click', () => {
+            const input = document.getElementById(btn.dataset.togglePass);
+            if (!input) return;
+            input.type = input.type === 'password' ? 'text' : 'password';
+            syncPasswordToggleIcon(btn.dataset.togglePass);
+          });
+        });
+
+        // Aviso de entorno seguro
         if (!window.isSecureContext) {
           const warn = document.getElementById('env-warning');
           document.getElementById('env-warning-text').textContent =
-            'Estás en un entorno no seguro (sin HTTPS). El cifrado DEK+KEK AES-256-GCM funciona, pero el lector de huellas (WebAuthn PRF) está deshabilitado.';
+            'Entorno sin HTTPS: el cifrado AES-256-GCM funciona, pero la instalación PWA y la huella (WebAuthn PRF) requieren HTTPS.';
           warn.classList.remove('hidden');
         } else if (typeof PublicKeyCredential === 'undefined') {
           const warn = document.getElementById('env-warning');
           document.getElementById('env-warning-text').textContent =
-            'Este navegador no soporta WebAuthn. Puedes usar la bóveda con total seguridad mediante tu contraseña maestra o Recovery Key.';
+            'Este navegador no soporta WebAuthn. Puedes usar tu contraseña maestra o Recovery Key con total seguridad.';
           warn.classList.remove('hidden');
         }
 
-        await refreshBiometricCard();
+        refreshPwaInstallUI();
+        const linkedBio = await refreshBiometricCard();
 
-        // Mostrar/ocultar contraseñas
-        document.querySelectorAll('[data-toggle-pass]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const input = document.getElementById(btn.dataset.togglePass);
-            if (input) input.type = input.type === 'password' ? 'text' : 'password';
+        // Auto-disparar huella si el usuario lo activó en ajustes
+        if (linkedBio && state.prefs.autoBiometric && isWebAuthnAvailable()) {
+          setTimeout(() => {
+            if (!state.dek) {
+              unlockWithBiometric().catch(() => { /* silencioso si el usuario cancela */ });
+            }
+          }, 300);
+        }
+
+        // Cerrar modales al pulsar en el backdrop
+        document.querySelectorAll('.modal-backdrop[data-dismissible="true"]').forEach((backdrop) => {
+          backdrop.addEventListener('click', (e) => {
+            if (e.target === backdrop) closeModal(backdrop.id);
           });
         });
+
+        // Cortina de privacidad
+        document.getElementById('privacy-curtain').addEventListener('click', () => {
+          const curtain = document.getElementById('privacy-curtain');
+          curtain.classList.add('hidden');
+          curtain.setAttribute('aria-hidden', 'true');
+        });
+
+        // Botones instalar PWA
+        document.getElementById('btn-install-pwa').addEventListener('click', promptPwaInstall);
+        document.getElementById('btn-settings-install-pwa').addEventListener('click', promptPwaInstall);
+
+        // Medidores de fortaleza
+        document.getElementById('create-password').addEventListener('input', (e) => updateStrengthMeter('create-strength', e.target.value));
+        document.getElementById('reset-master-pass').addEventListener('input', (e) => updateStrengthMeter('reset-strength', e.target.value));
+        document.getElementById('change-master-new').addEventListener('input', (e) => updateStrengthMeter('change-strength', e.target.value));
 
         // Abrir archivo .vault
         const fileInput = document.getElementById('file-input');
@@ -1478,6 +2171,7 @@
             document.getElementById('selected-file-label').textContent = file.name;
             document.getElementById('recovery-file-label').textContent = file.name;
             document.getElementById('auth-actions').classList.add('hidden');
+            document.getElementById('biometric-quick-card').classList.add('hidden');
             document.getElementById('form-unlock').classList.remove('hidden');
             document.getElementById('unlock-password').focus();
           } catch (err) {
@@ -1487,10 +2181,11 @@
           }
         });
 
-        document.getElementById('btn-cancel-unlock').addEventListener('click', () => {
+        document.getElementById('btn-cancel-unlock').addEventListener('click', async () => {
           state.pendingVaultJson = null;
           document.getElementById('form-unlock').classList.add('hidden');
           document.getElementById('auth-actions').classList.remove('hidden');
+          await refreshBiometricCard();
         });
 
         // Descifrar con contraseña maestra
@@ -1509,6 +2204,9 @@
             state.wrappedRecovery = state.pendingVaultJson.wrapped_dek_recovery;
             state.vaultData = data && Array.isArray(data.entries) ? data : { entries: [] };
             state.hasUnsavedChanges = false;
+            await loadLocalUsageStats();
+            await syncBiometricVaultCache(); // Mantiene al día la copia biométrica si es la misma bóveda
+            vibrate(15);
             showVaultScreen();
           } catch {
             showToast('Contraseña maestra incorrecta o archivo dañado.', 'error');
@@ -1545,7 +2243,7 @@
           }
         });
 
-        // Desenvolver DEK con Recovery Key y exigir nueva contraseña maestra
+        // Desenvolver DEK con Recovery Key
         document.getElementById('form-recovery').addEventListener('submit', async (e) => {
           e.preventDefault();
           const btn = document.getElementById('btn-submit-recovery');
@@ -1564,7 +2262,8 @@
             state.wrappedMaster = state.pendingVaultJson.wrapped_dek_master;
             state.wrappedRecovery = state.pendingVaultJson.wrapped_dek_recovery;
             state.vaultData = data && Array.isArray(data.entries) ? data : { entries: [] };
-            document.getElementById('modal-reset-master').classList.remove('hidden');
+            await loadLocalUsageStats();
+            openModal('modal-reset-master');
           } catch {
             showToast('Recovery Key incorrecta o archivo no coincidente.', 'error');
           } finally {
@@ -1584,13 +2283,14 @@
           }
           try {
             state.wrappedMaster = await wrapDekWithSecret(state.dek, p1);
-            await idbDelete(IDB_KEY); // Desvincular biometría previa por seguridad
+            await idbDelete(IDB_KEY);
             state.hasUnsavedChanges = true;
             document.getElementById('reset-master-pass').value = '';
             document.getElementById('reset-master-confirm').value = '';
-            document.getElementById('modal-reset-master').classList.add('hidden');
+            updateStrengthMeter('reset-strength', '');
+            closeModal('modal-reset-master');
             showVaultScreen();
-            showToast('Nueva contraseña establecida. Exporta tu .vault para Google Drive.', 'success');
+            showToast('Nueva contraseña establecida. Guarda tu .vault en Google Drive.', 'success');
           } catch (err) {
             showToast(err.message || 'Error al re-envolver la DEK.', 'error');
           }
@@ -1606,14 +2306,16 @@
           }
         });
 
-        // Crear nueva bóveda (DEK + KEK + Recovery Key)
+        // Crear nueva bóveda
         document.getElementById('btn-show-create').addEventListener('click', () => {
           document.getElementById('auth-actions').classList.add('hidden');
+          document.getElementById('biometric-quick-card').classList.add('hidden');
           document.getElementById('form-create').classList.remove('hidden');
         });
-        document.getElementById('btn-cancel-create').addEventListener('click', () => {
+        document.getElementById('btn-cancel-create').addEventListener('click', async () => {
           document.getElementById('form-create').classList.add('hidden');
           document.getElementById('auth-actions').classList.remove('hidden');
+          await refreshBiometricCard();
         });
         document.getElementById('form-create').addEventListener('submit', async (e) => {
           e.preventDefault();
@@ -1636,7 +2338,11 @@
             state.wrappedMaster = await wrapDekWithSecret(state.dek, p1);
             state.wrappedRecovery = await wrapDekWithSecret(state.dek, normalizedRecovery);
             state.vaultData = { entries: [] };
+            state.usageStats = {};
             state.hasUnsavedChanges = true;
+            document.getElementById('create-password').value = '';
+            document.getElementById('create-password-confirm').value = '';
+            updateStrengthMeter('create-strength', '');
             showVaultScreen();
             openRecoveryShowModal(recoveryKey, 'Guarda tu Recovery Key');
           } catch (err) {
@@ -1647,9 +2353,9 @@
           }
         });
 
-        // Controles del modal Recovery Key
-        document.getElementById('btn-copy-recovery-key').addEventListener('click', () => {
-          copyWithAutoClear(state.activeRecoveryKeyText, 'Recovery Key');
+        // Controles modal Recovery Key
+        document.getElementById('btn-copy-recovery-key').addEventListener('click', (e) => {
+          copyWithAutoClear(state.activeRecoveryKeyText, 'Recovery Key', e.currentTarget);
         });
         document.getElementById('btn-download-recovery-txt').addEventListener('click', downloadRecoveryTxt);
         document.getElementById('chk-recovery-saved').addEventListener('change', (e) => {
@@ -1657,75 +2363,152 @@
         });
         document.getElementById('btn-close-recovery-show').addEventListener('click', () => {
           state.activeRecoveryKeyText = '';
-          document.getElementById('modal-recovery-show').classList.add('hidden');
-          showToast('Bóveda lista. Recuerda pulsar Exportar para guardar tu .vault.', 'info');
+          closeModal('modal-recovery-show');
+          showToast('Bóveda lista. Pulsa Guardar para respaldar tu .vault.', 'info');
         });
 
-        // Regenerar Recovery Key en ajustes
-        document.getElementById('btn-regenerate-recovery').addEventListener('click', async () => {
-          const ok = await confirmDialog(
-            'Regenerar Recovery Key',
-            'Se generará una nueva clave de recuperación y la anterior dejará de funcionar en cuanto exportes el nuevo archivo .vault.',
-            'Regenerar'
-          );
-          if (!ok) return;
-          try {
-            const newRecovery = generateRecoveryKey();
-            state.wrappedRecovery = await wrapDekWithSecret(state.dek, normalizeRecoveryKey(newRecovery));
-            state.hasUnsavedChanges = true;
-            updateUnsavedBadge();
-            await syncBiometricVaultCache();
-            document.getElementById('modal-settings').classList.add('hidden');
-            openRecoveryShowModal(newRecovery, 'Nueva Recovery Key generada');
-          } catch (err) {
-            showToast(err.message || 'Error al regenerar la Recovery Key.', 'error');
-          }
-        });
+        // Acciones cabecera y búsqueda
+        document.getElementById('btn-export-vault').addEventListener('click', handleExportTrigger);
+        document.getElementById('btn-banner-export').addEventListener('click', handleExportTrigger);
+        document.getElementById('btn-share-vault').addEventListener('click', shareVaultFile);
+        document.getElementById('btn-download-vault').addEventListener('click', downloadVaultFile);
+        document.getElementById('btn-close-export-modal').addEventListener('click', () => closeModal('modal-export'));
 
-        // Acciones cabecera bóveda
-        document.getElementById('btn-export-vault').addEventListener('click', exportVaultFile);
-        document.getElementById('btn-lock-vault').addEventListener('click', lockVault);
+        document.getElementById('btn-lock-vault').addEventListener('click', () => lockVault());
         document.getElementById('btn-open-settings').addEventListener('click', openSettingsModal);
         document.getElementById('btn-clear-clipboard-now').addEventListener('click', clearClipboardNow);
         document.getElementById('search-input').addEventListener('input', renderEntries);
+        document.getElementById('btn-clear-search').addEventListener('click', () => {
+          const input = document.getElementById('search-input');
+          input.value = '';
+          renderEntries();
+          input.focus();
+        });
 
-        // Acceso directo (1 toque) en las 6 claves más usadas
+        // Filtros rápidos
+        document.querySelectorAll('.chip[data-filter]').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            state.activeFilter = chip.dataset.filter;
+            document.querySelectorAll('.chip[data-filter]').forEach((c) => c.classList.toggle('is-active', c === chip));
+            renderEntries();
+          });
+        });
+
+        // Acceso directo (1 toque) en Más usadas
         document.getElementById('most-used-grid').addEventListener('click', async (e) => {
           const btn = e.target.closest('button[data-quick-copy]');
           if (!btn) return;
           const entry = state.vaultData.entries.find((item) => item.id === btn.dataset.quickCopy);
           if (!entry) return;
           await recordEntryUsage(entry);
-          await copyWithAutoClear(entry.password, entry.title);
+          await copyWithAutoClear(entry.password, entry.title, btn);
         });
 
-        // Añadir credencial
-        document.getElementById('btn-add-entry').addEventListener('click', () => openEntryModal(null));
-        document.getElementById('btn-close-entry-modal').addEventListener('click', closeEntryModal);
+        // Delegación de eventos en lista de credenciales
+        document.getElementById('entries-list').addEventListener('click', async (e) => {
+          const btn = e.target.closest('button[data-action]');
+          if (!btn) return;
+          const { action, id } = btn.dataset;
+          const entry = state.vaultData.entries.find((item) => item.id === id);
+          if (!entry) return;
 
-        // Generador de contraseñas
+          if (action === 'detail') {
+            openDetailSheet(id);
+          } else if (action === 'copy-pass') {
+            await recordEntryUsage(entry);
+            await copyWithAutoClear(entry.password, 'Contraseña', btn);
+          } else if (action === 'copy-user') {
+            await recordEntryUsage(entry);
+            await copyWithAutoClear(entry.username, 'Usuario', btn);
+          } else if (action === 'toggle-fav') {
+            entry.favorite = !entry.favorite;
+            state.hasUnsavedChanges = true;
+            updateUnsavedBadge();
+            renderEntries();
+            await syncBiometricVaultCache();
+            vibrate(10);
+          }
+        });
+
+        // Eventos del Bottom Sheet de Detalle
+        document.getElementById('btn-close-detail').addEventListener('click', () => closeModal('modal-detail'));
+        document.getElementById('btn-detail-fav').addEventListener('click', async () => {
+          const entry = state.vaultData.entries.find((item) => item.id === state.detailEntryId);
+          if (!entry) return;
+          entry.favorite = !entry.favorite;
+          state.hasUnsavedChanges = true;
+          updateUnsavedBadge();
+          renderDetailSheet(entry.id);
+          renderEntries();
+          await syncBiometricVaultCache();
+          vibrate(10);
+        });
+        document.getElementById('btn-detail-edit').addEventListener('click', () => {
+          const entry = state.vaultData.entries.find((item) => item.id === state.detailEntryId);
+          if (!entry) return;
+          closeModal('modal-detail', true);
+          openEntryModal(entry);
+        });
+        document.getElementById('btn-detail-toggle-pass').addEventListener('click', async () => {
+          const entry = state.vaultData.entries.find((item) => item.id === state.detailEntryId);
+          if (!entry) return;
+          state.detailPasswordRevealed = !state.detailPasswordRevealed;
+          if (state.detailPasswordRevealed) await recordEntryUsage(entry);
+          renderDetailSheet(entry.id);
+        });
+        document.getElementById('btn-detail-copy-pass').addEventListener('click', async (e) => {
+          const entry = state.vaultData.entries.find((item) => item.id === state.detailEntryId);
+          if (!entry) return;
+          await recordEntryUsage(entry);
+          await copyWithAutoClear(entry.password, 'Contraseña', e.currentTarget);
+          renderDetailSheet(entry.id);
+        });
+        document.getElementById('btn-detail-copy-user').addEventListener('click', async (e) => {
+          const entry = state.vaultData.entries.find((item) => item.id === state.detailEntryId);
+          if (!entry) return;
+          await recordEntryUsage(entry);
+          await copyWithAutoClear(entry.username, 'Usuario', e.currentTarget);
+        });
+        document.getElementById('btn-detail-copy-url').addEventListener('click', (e) => {
+          const entry = state.vaultData.entries.find((item) => item.id === state.detailEntryId);
+          if (!entry) return;
+          copyWithAutoClear(entry.url, 'URL', e.currentTarget);
+        });
+        document.getElementById('btn-detail-copy-notes').addEventListener('click', (e) => {
+          const entry = state.vaultData.entries.find((item) => item.id === state.detailEntryId);
+          if (!entry) return;
+          copyWithAutoClear(entry.notes, 'Notas', e.currentTarget);
+        });
+
+        // Añadir / Editar credencial
+        document.getElementById('btn-add-entry').addEventListener('click', () => openEntryModal(null));
+        document.getElementById('btn-close-entry-modal').addEventListener('click', () => closeModal('modal-entry'));
+
+        // Generador en vivo
+        function applyGeneratedPassword() {
+          const generated = generatePassword();
+          if (!generated) return;
+          const input = document.getElementById('entry-password');
+          input.value = generated;
+          input.type = 'text';
+          syncPasswordToggleIcon('entry-password');
+        }
+
         document.getElementById('btn-toggle-generator').addEventListener('click', () => {
           const panel = document.getElementById('generator-panel');
           panel.classList.toggle('hidden');
-          if (!panel.classList.contains('hidden')) {
-            const generated = generatePassword();
-            if (generated) {
-              const input = document.getElementById('entry-password');
-              input.value = generated;
-              input.type = 'text';
-            }
-          }
+          if (!panel.classList.contains('hidden')) applyGeneratedPassword();
         });
         document.getElementById('gen-length').addEventListener('input', (e) => {
           document.getElementById('gen-length-val').textContent = e.target.value;
+          applyGeneratedPassword();
+        });
+        ['gen-upper', 'gen-lower', 'gen-numbers', 'gen-symbols'].forEach((id) => {
+          document.getElementById(id).addEventListener('change', applyGeneratedPassword);
         });
         document.getElementById('btn-run-generator').addEventListener('click', () => {
-          const generated = generatePassword();
-          if (generated) {
-            const input = document.getElementById('entry-password');
-            input.value = generated;
-            input.type = 'text';
-          }
+          vibrate(10);
+          applyGeneratedPassword();
         });
 
         // Guardar credencial
@@ -1740,6 +2523,7 @@
             username: document.getElementById('entry-username').value.trim(),
             password: document.getElementById('entry-password').value,
             notes: document.getElementById('entry-notes').value.trim(),
+            favorite: document.getElementById('entry-favorite').checked,
             usageCount: existing ? (Number(existing.usageCount) || 0) : 0,
             lastUsedAt: existing ? (existing.lastUsedAt || null) : null,
             updatedAt: new Date().toISOString()
@@ -1755,8 +2539,9 @@
           state.hasUnsavedChanges = true;
           updateUnsavedBadge();
           renderEntries();
-          closeEntryModal();
+          closeModal('modal-entry');
           await syncBiometricVaultCache();
+          vibrate(12);
           showToast(id ? 'Credencial actualizada.' : 'Credencial añadida.', 'success');
         });
 
@@ -1767,62 +2552,134 @@
           const ok = await confirmDialog('Eliminar credencial', '¿Seguro que deseas eliminar esta entrada de la bóveda?', 'Eliminar');
           if (!ok) return;
           state.vaultData.entries = state.vaultData.entries.filter((item) => item.id !== id);
-          state.revealedIds.delete(id);
+          delete state.usageStats[id];
           state.hasUnsavedChanges = true;
           updateUnsavedBadge();
           renderEntries();
-          closeEntryModal();
+          closeModal('modal-entry');
+          await idbSet(getUsageKey(), state.usageStats).catch(() => {});
           await syncBiometricVaultCache();
           showToast('Credencial eliminada.', 'info');
         });
 
-        // Delegación de eventos en la lista
-        document.getElementById('entries-list').addEventListener('click', async (e) => {
-          const btn = e.target.closest('button[data-action]');
-          if (!btn) return;
-          const { action, id } = btn.dataset;
-          const entry = state.vaultData.entries.find((item) => item.id === id);
-          if (!entry) return;
+        // Ajustes
+        document.getElementById('btn-close-settings-modal').addEventListener('click', () => closeModal('modal-settings'));
 
-          if (action === 'toggle-reveal') {
-            if (state.revealedIds.has(id)) {
-              state.revealedIds.delete(id);
-            } else {
-              state.revealedIds.add(id);
-              await recordEntryUsage(entry);
-            }
-            renderEntries();
-          } else if (action === 'copy-pass') {
-            await recordEntryUsage(entry);
-            await copyWithAutoClear(entry.password, 'Contraseña');
-          } else if (action === 'copy-user') {
-            await recordEntryUsage(entry);
-            await copyWithAutoClear(entry.username, 'Usuario');
-          } else if (action === 'edit') {
-            await recordEntryUsage(entry);
-            openEntryModal(entry);
-          }
-        });
-
-        // Modal de configuración biométrica
-        document.getElementById('btn-close-settings-modal').addEventListener('click', () => {
-          document.getElementById('modal-settings').classList.add('hidden');
-        });
         document.getElementById('btn-enable-biometric').addEventListener('click', async () => {
           try {
             await registerBiometricVault();
+            vibrate(15);
             showToast('Huella vinculada correctamente (WebAuthn PRF).', 'success');
             await openSettingsModal();
           } catch (err) {
             showToast(err.message || 'No se pudo vincular la huella.', 'error');
           }
         });
+
         document.getElementById('btn-remove-biometric').addEventListener('click', async () => {
-          const ok = await confirmDialog('Desvincular huella', 'Se eliminará la DEK envuelta guardada localmente en este dispositivo. Podrás seguir abriendo tu .vault con tu contraseña maestra o Recovery Key.', 'Desvincular');
+          const ok = await confirmDialog(
+            'Desvincular huella',
+            'Se eliminará la DEK envuelta guardada localmente en este dispositivo. Podrás seguir abriendo tu .vault con contraseña maestra o Recovery Key.',
+            'Desvincular'
+          );
           if (!ok) return;
           await idbDelete(IDB_KEY);
+          state.prefs.autoBiometric = false;
+          savePrefs();
           showToast('Huella desvinculada del dispositivo.', 'info');
           await openSettingsModal();
+        });
+
+        document.getElementById('chk-auto-biometric').addEventListener('change', (e) => {
+          state.prefs.autoBiometric = e.target.checked;
+          savePrefs();
+        });
+
+        document.getElementById('chk-privacy-curtain').addEventListener('change', (e) => {
+          state.prefs.privacyCurtain = e.target.checked;
+          savePrefs();
+        });
+
+        document.getElementById('autolock-group').addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-autolock]');
+          if (!btn) return;
+          state.prefs.autoLockMinutes = Number(btn.dataset.autolock);
+          savePrefs();
+          document.querySelectorAll('#autolock-group .seg-btn').forEach((b) => {
+            b.classList.toggle('is-active', b === btn);
+          });
+          resetAutoLockTimer();
+          showToast(
+            state.prefs.autoLockMinutes > 0
+              ? `Auto-bloqueo fijado en ${state.prefs.autoLockMinutes} min.`
+              : 'Auto-bloqueo desactivado.',
+            'info'
+          );
+        });
+
+        // Cambiar contraseña maestra desde Ajustes
+        document.getElementById('btn-toggle-change-master').addEventListener('click', () => {
+          const form = document.getElementById('form-change-master');
+          form.classList.toggle('hidden');
+          if (!form.classList.contains('hidden')) {
+            document.getElementById('change-master-current').focus();
+          }
+        });
+
+        document.getElementById('form-change-master').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const btn = document.getElementById('btn-submit-change-master');
+          const cur = document.getElementById('change-master-current').value;
+          const p1 = document.getElementById('change-master-new').value;
+          const p2 = document.getElementById('change-master-confirm').value;
+
+          if (p1 !== p2) {
+            showToast('Las nuevas contraseñas no coinciden.', 'error');
+            return;
+          }
+
+          btn.disabled = true;
+          btn.textContent = 'Verificando y re-envolviendo...';
+          try {
+            await unwrapDekWithSecret(state.wrappedMaster, cur);
+            state.wrappedMaster = await wrapDekWithSecret(state.dek, p1);
+            state.hasUnsavedChanges = true;
+            updateUnsavedBadge();
+            await syncBiometricVaultCache();
+            document.getElementById('change-master-current').value = '';
+            document.getElementById('change-master-new').value = '';
+            document.getElementById('change-master-confirm').value = '';
+            updateStrengthMeter('change-strength', '');
+            document.getElementById('form-change-master').classList.add('hidden');
+            vibrate(15);
+            showToast('Contraseña maestra actualizada. Recuerda guardar tu .vault.', 'success');
+          } catch {
+            showToast('La contraseña actual no es correcta.', 'error');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Actualizar contraseña maestra';
+          }
+        });
+
+        // Regenerar Recovery Key
+        document.getElementById('btn-regenerate-recovery').addEventListener('click', async () => {
+          const ok = await confirmDialog(
+            'Regenerar Recovery Key',
+            'Se generará una nueva clave de recuperación y la anterior dejará de funcionar en cuanto guardes el nuevo archivo .vault.',
+            'Regenerar'
+          );
+          if (!ok) return;
+          try {
+            const newRecovery = generateRecoveryKey();
+            state.wrappedRecovery = await wrapDekWithSecret(state.dek, normalizeRecoveryKey(newRecovery));
+            state.hasUnsavedChanges = true;
+            updateUnsavedBadge();
+            await syncBiometricVaultCache();
+            closeModal('modal-settings');
+            openRecoveryShowModal(newRecovery, 'Nueva Recovery Key generada');
+          } catch (err) {
+            showToast(err.message || 'Error al regenerar la Recovery Key.', 'error');
+          }
         });
       });
     })();

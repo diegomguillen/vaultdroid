@@ -1,13 +1,16 @@
 {
+  "id": "./",
   "name": "VaultDroid — Gestor de contraseñas",
   "short_name": "VaultDroid",
-  "description": "Gestor de contraseñas cifrado AES-256-GCM con almacenamiento local y soporte WebAuthn PRF.",
-  "start_url": "./index.html",
+  "description": "Gestor de contraseñas cifrado AES-256-GCM con almacenamiento local, Recovery Key y soporte WebAuthn PRF.",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "categories": ["security", "utilities", "productivity"],
   "icons": [
     {
       "src": "icon-192.png",
@@ -22,7 +25,7 @@
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
