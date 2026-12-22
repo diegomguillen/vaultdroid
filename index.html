@@ -66,7 +66,7 @@
                 </svg>
               </div>
               <div style="min-width:0">
-                <div class="tile-title">Abrir archivo .vault</div>
+                <div id="open-vault-tile-title" class="tile-title">Abrir archivo .vault</div>
                 <div class="tile-sub">Desde Google Drive o almacenamiento local</div>
               </div>
             </div>
@@ -94,25 +94,33 @@
           </button>
         </div>
 
-        <!-- Desbloqueo biométrico rápido (ubicado en la zona del pulgar) -->
+        <!-- Bóveda guardada en este dispositivo (huella y/o contraseña maestra en zona del pulgar) -->
         <div id="biometric-quick-card" class="surface-card surface-card-emerald hidden">
           <div style="display:flex;align-items:center;gap:12px">
             <div class="icon-box icon-box-emerald">
               <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
               </svg>
             </div>
             <div style="min-width:0;flex:1">
-              <div class="tile-title truncate">Bóveda vinculada en este dispositivo</div>
+              <div id="remembered-vault-heading" class="tile-title truncate">Bóveda guardada en este dispositivo</div>
               <div id="biometric-vault-name" class="tile-sub truncate">boveda.vault</div>
             </div>
           </div>
-          <button id="btn-biometric-unlock" type="button" class="btn btn-primary btn-full" style="min-height:52px;font-size:0.94rem">
-            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
-            </svg>
-            Desbloquear con huella
-          </button>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button id="btn-biometric-unlock" type="button" class="btn btn-primary btn-full hidden" style="min-height:52px;font-size:0.94rem">
+              <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4" />
+              </svg>
+              <span id="btn-biometric-unlock-label">Desbloquear con huella</span>
+            </button>
+            <button id="btn-unlock-remembered" type="button" class="btn btn-primary btn-full hidden" style="min-height:48px">
+              <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+              </svg>
+              <span id="btn-unlock-remembered-label">Desbloquear con contraseña</span>
+            </button>
+          </div>
         </div>
 
         <!-- Formulario: Abrir con contraseña maestra -->
@@ -232,7 +240,7 @@
           </div>
 
           <div class="header-actions">
-            <button id="btn-export-vault" type="button" title="Guardar o compartir .vault" class="btn-export-header">
+            <button id="btn-export-vault" type="button" disabled title="No hay cambios pendientes" class="btn-export-header">
               <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
               </svg>
@@ -656,6 +664,23 @@
         <button id="btn-regenerate-recovery" type="button" class="btn btn-soft-cyan btn-sm btn-full">Regenerar clave de recuperación</button>
       </div>
 
+      <!-- Copia de seguridad manual -->
+      <div class="settings-card">
+        <div class="settings-head">
+          <div class="icon-box icon-box-emerald" style="width:40px;height:40px;border-radius:12px">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+          </div>
+          <div>
+            <h3>Copia de seguridad (.vault)</h3>
+            <p>Exporta o comparte una copia cifrada de tu bóveda aunque no haya cambios recientes.</p>
+          </div>
+        </div>
+        <button id="btn-settings-export-vault" type="button" class="btn btn-soft-emerald btn-sm btn-full">Exportar copia (.vault)</button>
+        <button id="btn-forget-local-vault" type="button" class="btn btn-soft-rose btn-sm btn-full">Olvidar bóveda en este dispositivo</button>
+      </div>
+
       <!-- Estado PWA -->
       <div id="settings-pwa-card" class="settings-card">
         <div class="field-row-between">
@@ -777,6 +802,7 @@
       const IDB_NAME = 'VaultDroidDB_v2';
       const IDB_STORE = 'keystore';
       const IDB_KEY = 'biometric_vault';
+      const IDB_LAST_VAULT_KEY = 'last_encrypted_vault';
       const PREFS_KEY = 'vaultdroid_prefs_v1';
       const CLIPBOARD_CLEAR_SECONDS = 25;
       const BASE32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
@@ -813,6 +839,7 @@
         fileName: 'mi-boveda.vault',
         vaultId: '',
         pendingVaultJson: null,
+        pendingFromLocalCache: false,
         dek: null,
         wrappedMaster: null,
         wrappedRecovery: null,
@@ -1238,22 +1265,34 @@
         state.wrappedMaster = record.vaultJson.wrapped_dek_master;
         state.wrappedRecovery = record.vaultJson.wrapped_dek_recovery;
         state.vaultData = data && Array.isArray(data.entries) ? data : { entries: [] };
-        state.hasUnsavedChanges = false;
+        const cachedLast = await idbGet(IDB_LAST_VAULT_KEY).catch(() => null);
+        state.hasUnsavedChanges = !!(cachedLast && cachedLast.vaultId === state.vaultId && cachedLast.hasUnsavedChanges);
         await loadLocalUsageStats();
+        await syncBiometricVaultCache();
         vibrate(15);
         showVaultScreen();
       }
 
-      // Blindado: solo sincroniza si el vaultId coincide con la bóveda vinculada
+      // Guarda siempre la copia cifrada local en IndexedDB y actualiza la biométrica si coincide el vaultId
       async function syncBiometricVaultCache() {
+        if (!state.dek) return;
+        const vaultJson = await buildVaultFileJson();
+        await idbSet(IDB_LAST_VAULT_KEY, {
+          fileName: state.fileName,
+          vaultId: state.vaultId,
+          hasUnsavedChanges: !!state.hasUnsavedChanges,
+          savedAt: new Date().toISOString(),
+          vaultJson
+        }).catch(() => {});
+
         const record = await idbGet(IDB_KEY).catch(() => null);
-        if (!record || !state.dek) return;
+        if (!record) return;
         const linkedVaultId = record.vaultId || record.vaultJson?.vaultId;
         if (linkedVaultId && state.vaultId && linkedVaultId !== state.vaultId) return;
         record.fileName = state.fileName;
         record.vaultId = state.vaultId;
-        record.vaultJson = await buildVaultFileJson();
-        await idbSet(IDB_KEY, record);
+        record.vaultJson = vaultJson;
+        await idbSet(IDB_KEY, record).catch(() => {});
       }
 
       // ==================== GESTOR DE MODALES (CON BOTÓN ATRÁS ANDROID) ====================
@@ -1525,7 +1564,10 @@
         const dirty = state.hasUnsavedChanges;
         document.getElementById('unsaved-badge').classList.toggle('hidden', !dirty);
         document.getElementById('unsaved-banner').classList.toggle('hidden', !dirty);
-        document.getElementById('btn-export-vault').classList.toggle('is-dirty', dirty);
+        const exportBtn = document.getElementById('btn-export-vault');
+        exportBtn.classList.toggle('is-dirty', dirty);
+        exportBtn.disabled = !dirty;
+        exportBtn.title = dirty ? 'Guardar cambios pendientes (.vault)' : 'No hay cambios pendientes';
       }
 
       function updateFilterCounts() {
@@ -1835,7 +1877,7 @@
         resetAutoLockTimer();
       }
 
-      async function lockVault({ silentAutoLock = false } = {}) {
+      async function lockVault({ silentAutoLock = false, customToast = '' } = {}) {
         if (!silentAutoLock && state.hasUnsavedChanges) {
           const ok = await confirmDialog(
             'Cambios sin guardar',
@@ -1854,6 +1896,7 @@
         state.vaultData = { entries: [] };
         state.usageStats = {};
         state.pendingVaultJson = null;
+        state.pendingFromLocalCache = false;
         state.hasUnsavedChanges = false;
         state.activeRecoveryKeyText = '';
         state.detailEntryId = null;
@@ -1873,22 +1916,74 @@
         await refreshBiometricCard();
 
         showToast(
-          silentAutoLock
+          customToast || (silentAutoLock
             ? 'Bóveda bloqueada automáticamente por inactividad.'
-            : 'Bóveda bloqueada y memoria limpiada.',
+            : 'Bóveda bloqueada y memoria limpiada.'),
           'info'
         );
       }
 
+      async function getRememberedVaultRecord() {
+        const last = await idbGet(IDB_LAST_VAULT_KEY).catch(() => null);
+        if (last && last.vaultJson) return last;
+        const bio = await idbGet(IDB_KEY).catch(() => null);
+        if (bio && bio.vaultJson) {
+          return {
+            fileName: bio.fileName || 'mi-boveda.vault',
+            vaultId: bio.vaultId || bio.vaultJson.vaultId || '',
+            hasUnsavedChanges: false,
+            vaultJson: bio.vaultJson
+          };
+        }
+        return null;
+      }
+
       async function refreshBiometricCard() {
         const card = document.getElementById('biometric-quick-card');
-        const record = await idbGet(IDB_KEY).catch(() => null);
-        if (record && isWebAuthnAvailable()) {
-          document.getElementById('biometric-vault-name').textContent = record.fileName || 'boveda.vault';
-          card.classList.remove('hidden');
-          return record;
+        const btnBio = document.getElementById('btn-biometric-unlock');
+        const btnBioLabel = document.getElementById('btn-biometric-unlock-label');
+        const btnPass = document.getElementById('btn-unlock-remembered');
+        const btnPassLabel = document.getElementById('btn-unlock-remembered-label');
+        const heading = document.getElementById('remembered-vault-heading');
+        const vaultNameEl = document.getElementById('biometric-vault-name');
+        const openTitleEl = document.getElementById('open-vault-tile-title');
+
+        const bioRecord = isWebAuthnAvailable() ? await idbGet(IDB_KEY).catch(() => null) : null;
+        const remembered = await getRememberedVaultRecord();
+
+        if (!bioRecord && !remembered) {
+          card.classList.add('hidden');
+          openTitleEl.textContent = 'Abrir archivo .vault';
+          return null;
         }
-        card.classList.add('hidden');
+
+        openTitleEl.textContent = 'Abrir otro archivo .vault';
+        card.classList.remove('hidden');
+
+        const primaryName = (remembered && remembered.fileName) || (bioRecord && bioRecord.fileName) || 'mi-boveda.vault';
+        vaultNameEl.textContent = primaryName;
+
+        if (bioRecord) {
+          heading.textContent = 'Bóveda lista en este dispositivo';
+          const sameVault = !remembered || !bioRecord.vaultId || !remembered.vaultId || bioRecord.vaultId === remembered.vaultId;
+          btnBio.classList.remove('hidden');
+          btnBioLabel.textContent = sameVault
+            ? 'Desbloquear con huella'
+            : `Huella (${bioRecord.fileName || 'boveda.vault'})`;
+
+          btnPass.classList.remove('hidden');
+          btnPass.className = 'btn btn-secondary btn-full';
+          btnPassLabel.textContent = sameVault
+            ? 'Usar contraseña maestra'
+            : `Contraseña (${primaryName})`;
+          return bioRecord;
+        }
+
+        heading.textContent = 'Última bóveda guardada en este dispositivo';
+        btnBio.classList.add('hidden');
+        btnPass.classList.remove('hidden');
+        btnPass.className = 'btn btn-primary btn-full';
+        btnPassLabel.textContent = 'Desbloquear con contraseña maestra';
         return null;
       }
 
@@ -2205,6 +2300,7 @@
             }
             state.fileName = file.name.replace(/(?:-vault|\.vault)\.txt$/i, '.vault');
             state.pendingVaultJson = parsed;
+            state.pendingFromLocalCache = false;
             document.getElementById('selected-file-label').textContent = file.name;
             document.getElementById('recovery-file-label').textContent = file.name;
             document.getElementById('auth-actions').classList.add('hidden');
@@ -2240,9 +2336,15 @@
             state.wrappedMaster = state.pendingVaultJson.wrapped_dek_master;
             state.wrappedRecovery = state.pendingVaultJson.wrapped_dek_recovery;
             state.vaultData = data && Array.isArray(data.entries) ? data : { entries: [] };
-            state.hasUnsavedChanges = false;
+            if (state.pendingFromLocalCache) {
+              const cachedLast = await idbGet(IDB_LAST_VAULT_KEY).catch(() => null);
+              state.hasUnsavedChanges = !!(cachedLast && cachedLast.vaultId === state.vaultId && cachedLast.hasUnsavedChanges);
+            } else {
+              state.hasUnsavedChanges = false;
+            }
+            state.pendingFromLocalCache = false;
             await loadLocalUsageStats();
-            await syncBiometricVaultCache(); // Mantiene al día la copia biométrica si es la misma bóveda
+            await syncBiometricVaultCache(); // Guarda la bóveda cifrada localmente y sincroniza huella si coincide
             vibrate(15);
             showVaultScreen();
           } catch {
@@ -2322,6 +2424,7 @@
             state.wrappedMaster = await wrapDekWithSecret(state.dek, p1);
             await idbDelete(IDB_KEY);
             state.hasUnsavedChanges = true;
+            await syncBiometricVaultCache();
             document.getElementById('reset-master-pass').value = '';
             document.getElementById('reset-master-confirm').value = '';
             updateStrengthMeter('reset-strength', '');
@@ -2341,6 +2444,25 @@
           } catch (err) {
             showToast(err.message || 'No se pudo desbloquear con huella.', 'error');
           }
+        });
+
+        // Desbloqueo con contraseña maestra desde bóveda recordada en este dispositivo
+        document.getElementById('btn-unlock-remembered').addEventListener('click', async () => {
+          const remembered = await getRememberedVaultRecord();
+          if (!remembered || !remembered.vaultJson) {
+            showToast('No se encontró ninguna bóveda guardada localmente.', 'error');
+            await refreshBiometricCard();
+            return;
+          }
+          state.fileName = remembered.fileName || 'mi-boveda.vault';
+          state.pendingVaultJson = remembered.vaultJson;
+          state.pendingFromLocalCache = true;
+          document.getElementById('selected-file-label').textContent = state.fileName;
+          document.getElementById('recovery-file-label').textContent = state.fileName;
+          document.getElementById('auth-actions').classList.add('hidden');
+          document.getElementById('biometric-quick-card').classList.add('hidden');
+          document.getElementById('form-unlock').classList.remove('hidden');
+          document.getElementById('unlock-password').focus();
         });
 
         // Crear nueva bóveda
@@ -2377,6 +2499,7 @@
             state.vaultData = { entries: [] };
             state.usageStats = {};
             state.hasUnsavedChanges = true;
+            await syncBiometricVaultCache();
             document.getElementById('create-password').value = '';
             document.getElementById('create-password-confirm').value = '';
             updateStrengthMeter('create-strength', '');
@@ -2405,8 +2528,32 @@
         });
 
         // Acciones cabecera y búsqueda
-        document.getElementById('btn-export-vault').addEventListener('click', handleExportTrigger);
+        document.getElementById('btn-export-vault').addEventListener('click', () => {
+          if (!state.hasUnsavedChanges) return;
+          handleExportTrigger();
+        });
         document.getElementById('btn-banner-export').addEventListener('click', handleExportTrigger);
+        document.getElementById('btn-settings-export-vault').addEventListener('click', () => {
+          closeModal('modal-settings', canUseNativeFileShare());
+          handleExportTrigger();
+        });
+        document.getElementById('btn-forget-local-vault').addEventListener('click', async () => {
+          const extraWarn = state.hasUnsavedChanges
+            ? ' ATENCIÓN: tienes cambios sin exportar a Google Drive y se perderán si continúas.'
+            : '';
+          const ok = await confirmDialog(
+            'Olvidar bóveda en este dispositivo',
+            `Se eliminará la copia cifrada local y el vínculo biométrico de este navegador (tu archivo en Google Drive no se verá afectado).${extraWarn}`,
+            'Olvidar y cerrar'
+          );
+          if (!ok) return;
+          await idbDelete(IDB_LAST_VAULT_KEY).catch(() => {});
+          await idbDelete(IDB_KEY).catch(() => {});
+          await idbDelete(getUsageKey()).catch(() => {});
+          state.prefs.autoBiometric = false;
+          savePrefs();
+          await lockVault({ silentAutoLock: true, customToast: 'Bóveda olvidada en este dispositivo.' });
+        });
         document.getElementById('btn-share-vault').addEventListener('click', shareVaultFile);
         document.getElementById('btn-download-vault').addEventListener('click', downloadVaultFile);
         document.getElementById('btn-close-export-modal').addEventListener('click', () => closeModal('modal-export'));

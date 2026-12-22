@@ -685,17 +685,21 @@ textarea.input-field {
   min-height: 44px;
   padding: 0 12px;
   border-radius: 13px;
-  background: var(--emerald-soft);
-  border: 1px solid var(--emerald-border);
-  color: #6ee7b7;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
   font-size: 0.78rem;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.2s ease;
+  transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.2s ease, color 0.15s ease;
 }
-.btn-export-header:active { transform: scale(0.95); }
+.btn-export-header:active:not(:disabled) { transform: scale(0.95); }
+.btn-export-header:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
 .btn-export-header.is-dirty {
   background: var(--emerald);
   color: #03150e;
