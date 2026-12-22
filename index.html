@@ -507,7 +507,7 @@
           </div>
           <div>
             <div class="tile-title">Compartir / Subir a Google Drive</div>
-            <div id="export-share-sub" class="tile-sub">Envía como .vault.txt al menú nativo (Guardar en Drive)</div>
+            <div id="export-share-sub" class="tile-sub">Envía como -vault.txt al menú nativo (Guardar en Drive)</div>
           </div>
         </div>
       </button>
@@ -1893,12 +1893,12 @@
       }
 
       function getNormalizedVaultFilename() {
-        const clean = state.fileName.replace(/\.vault\.txt$/i, '.vault');
+        const clean = state.fileName.replace(/(?:-vault|\.vault)\.txt$/i, '.vault');
         return clean.endsWith('.vault') ? clean : `${clean}.vault`;
       }
 
       function getShareVaultFilename() {
-        return `${getNormalizedVaultFilename()}.txt`;
+        return getNormalizedVaultFilename().replace(/\.vault$/i, '-vault.txt');
       }
 
       function canUseNativeFileShare() {
@@ -2090,15 +2090,27 @@
 
       // ==================== REGISTRO DE SERVICE WORKER Y EVENTOS PWA ====================
       if ('serviceWorker' in navigator) {
+        let refreshingForUpdate = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (refreshingForUpdate) return;
+          if (!state.dek) {
+            refreshingForUpdate = true;
+            window.location.reload();
+          } else {
+            showToast('Nueva versión lista. Bloquea y recarga para aplicarla.', 'info');
+          }
+        });
+
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js', { scope: './' })
+          navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
             .then((reg) => {
+              reg.update().catch(() => {});
               reg.addEventListener('updatefound', () => {
                 const worker = reg.installing;
                 if (!worker) return;
                 worker.addEventListener('statechange', () => {
-                  if (worker.state === 'installed' && navigator.serviceWorker.controller) {
-                    showToast('Nueva versión lista. Se aplicará al recargar.', 'info');
+                  if (worker.state === 'installed' && navigator.serviceWorker.controller && state.dek) {
+                    showToast('Nueva versión lista. Bloquea y recarga para aplicarla.', 'info');
                   }
                 });
               });
@@ -2191,7 +2203,7 @@
             if (!parsed.wrapped_dek_master || !parsed.wrapped_dek_recovery || !parsed.data) {
               throw new Error('El archivo no tiene el formato VaultDroid v2 (DEK+KEK).');
             }
-            state.fileName = file.name.replace(/\.vault\.txt$/i, '.vault');
+            state.fileName = file.name.replace(/(?:-vault|\.vault)\.txt$/i, '.vault');
             state.pendingVaultJson = parsed;
             document.getElementById('selected-file-label').textContent = file.name;
             document.getElementById('recovery-file-label').textContent = file.name;

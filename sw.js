@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vaultdroid-vers1.03';
+const CACHE_NAME = 'vaultdroid-vers1.031';
 const ASSETS = [
   './',
   './index.html',
@@ -12,7 +12,11 @@ const ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(
+        ASSETS.map((asset) => cache.add(new Request(asset, { cache: 'reload' })))
+      )
+    )
   );
   self.skipWaiting();
 });
@@ -41,10 +45,10 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Navegación: network-first con respaldo inmediato a caché local para 100% offline
+  // Navegación: network-first (revalidando contra servidor) con respaldo a caché local
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req)
+      fetch(req.url, { cache: 'no-cache' })
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
@@ -57,10 +61,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Recursos estáticos: stale-while-revalidate
+  // Recursos estáticos: stale-while-revalidate (revalidando contra servidor)
   event.respondWith(
     caches.match(req).then((cached) => {
-      const networkFetch = fetch(req)
+      const networkFetch = fetch(req.url, { cache: 'no-cache' })
         .then((res) => {
           if (res && res.ok && res.type === 'basic') {
             const copy = res.clone();
