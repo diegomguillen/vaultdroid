@@ -74,7 +74,7 @@
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
             </svg>
           </button>
-          <input id="file-input" type="file" accept=".vault,.json,application/json" class="hidden" />
+          <input id="file-input" type="file" accept=".vault,.txt,.json,text/plain,application/json" class="hidden" />
 
           <button id="btn-show-create" type="button" class="action-tile">
             <div class="action-tile-left">
@@ -507,7 +507,7 @@
           </div>
           <div>
             <div class="tile-title">Compartir / Subir a Google Drive</div>
-            <div class="tile-sub">Abre el menú nativo de Android para subirlo directo</div>
+            <div id="export-share-sub" class="tile-sub">Envía como .vault.txt al menú nativo (Guardar en Drive)</div>
           </div>
         </div>
       </button>
@@ -826,6 +826,8 @@
         clipboardRemaining: 0,
         autoLockTimer: null,
         activeRecoveryKeyText: '',
+        preparedShareFile: null,
+        preparedVaultBlobText: null,
         deferredInstallPrompt: null,
         modalStack: [],
         prefs: loadPrefs()
@@ -1856,6 +1858,8 @@
         state.activeRecoveryKeyText = '';
         state.detailEntryId = null;
         state.detailPasswordRevealed = false;
+        state.preparedShareFile = null;
+        state.preparedVaultBlobText = null;
 
         document.getElementById('unlock-password').value = '';
         document.getElementById('recovery-key-input').value = '';
@@ -1889,13 +1893,18 @@
       }
 
       function getNormalizedVaultFilename() {
-        return state.fileName.endsWith('.vault') ? state.fileName : `${state.fileName}.vault`;
+        const clean = state.fileName.replace(/\.vault\.txt$/i, '.vault');
+        return clean.endsWith('.vault') ? clean : `${clean}.vault`;
+      }
+
+      function getShareVaultFilename() {
+        return `${getNormalizedVaultFilename()}.txt`;
       }
 
       function canUseNativeFileShare() {
         if (!navigator.share || !navigator.canShare || typeof File === 'undefined') return false;
         try {
-          const testFile = new File(['{}'], 'test.vault', { type: 'application/json' });
+          const testFile = new File(['{}'], 'vault.txt', { type: 'text/plain' });
           return navigator.canShare({ files: [testFile] });
         } catch {
           return false;
@@ -1904,8 +1913,8 @@
 
       async function downloadVaultFile() {
         try {
-          const vaultJson = await buildVaultFileJson();
-          const blob = new Blob([JSON.stringify(vaultJson, null, 2)], { type: 'application/json' });
+          const payloadText = state.preparedVaultBlobText || JSON.stringify(await buildVaultFileJson(), null, 2);
+          const blob = new Blob([payloadText], { type: 'application/json' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
@@ -1916,6 +1925,8 @@
           URL.revokeObjectURL(url);
 
           state.hasUnsavedChanges = false;
+          state.preparedShareFile = null;
+          state.preparedVaultBlobText = null;
           updateUnsavedBadge();
           await syncBiometricVaultCache();
           closeModal('modal-export');
@@ -1927,34 +1938,48 @@
       }
 
       async function shareVaultFile() {
+        const file = state.preparedShareFile;
+        if (!file) {
+          showToast('Preparando archivo, inténtalo de nuevo.', 'info');
+          await handleExportTrigger();
+          return;
+        }
         try {
-          const vaultJson = await buildVaultFileJson();
-          const filename = getNormalizedVaultFilename();
-          const file = new File([JSON.stringify(vaultJson, null, 2)], filename, { type: 'application/json' });
+          // Llamada síncrona dentro del evento click (sin await previo) para conservar el gesto de usuario en Android
           await navigator.share({
             files: [file],
-            title: filename,
-            text: 'Respaldo cifrado VaultDroid (.vault)'
+            title: file.name
           });
           state.hasUnsavedChanges = false;
+          state.preparedShareFile = null;
+          state.preparedVaultBlobText = null;
           updateUnsavedBadge();
           await syncBiometricVaultCache();
           closeModal('modal-export');
           vibrate(15);
-          showToast('Archivo .vault compartido correctamente.', 'success');
+          showToast('Archivo compartido correctamente.', 'success');
         } catch (err) {
           if (err && err.name === 'AbortError') return;
-          showToast('No se pudo abrir el menú compartir. Descargando archivo...', 'info');
-          await downloadVaultFile();
+          showToast(`No se pudo abrir compartir (${err?.name || 'no compatible'}). Usa "Descargar archivo .vault".`, 'error');
         }
       }
 
-      function handleExportTrigger() {
+      async function handleExportTrigger() {
         if (canUseNativeFileShare()) {
-          document.getElementById('export-file-label').textContent = getNormalizedVaultFilename();
-          openModal('modal-export');
+          try {
+            const vaultJson = await buildVaultFileJson();
+            const payloadText = JSON.stringify(vaultJson, null, 2);
+            const shareName = getShareVaultFilename();
+            state.preparedVaultBlobText = payloadText;
+            state.preparedShareFile = new File([payloadText], shareName, { type: 'text/plain' });
+            document.getElementById('export-file-label').textContent = getNormalizedVaultFilename();
+            document.getElementById('export-share-sub').textContent = `Envía ${shareName} al menú nativo (Guardar en Drive)`;
+            openModal('modal-export');
+          } catch (err) {
+            showToast(err.message || 'Error al cifrar la bóveda.', 'error');
+          }
         } else {
-          downloadVaultFile();
+          await downloadVaultFile();
         }
       }
 
@@ -2166,7 +2191,7 @@
             if (!parsed.wrapped_dek_master || !parsed.wrapped_dek_recovery || !parsed.data) {
               throw new Error('El archivo no tiene el formato VaultDroid v2 (DEK+KEK).');
             }
-            state.fileName = file.name;
+            state.fileName = file.name.replace(/\.vault\.txt$/i, '.vault');
             state.pendingVaultJson = parsed;
             document.getElementById('selected-file-label').textContent = file.name;
             document.getElementById('recovery-file-label').textContent = file.name;
