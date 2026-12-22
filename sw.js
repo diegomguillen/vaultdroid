@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vaultdroid-v2.0';
+const CACHE_NAME = 'vaultdroid-vers1.02';
 const ASSETS = [
   './',
   './index.html',
@@ -59,18 +59,18 @@ self.addEventListener('fetch', (event) => {
 
   // Recursos estáticos: stale-while-revalidate
   event.respondWith(
-      caches.match(req).then((cached) => {
-        const networkFetch = fetch(req)
-          .then((res) => {
-            if (res && res.ok && res.type === 'basic') {
-              const copy = res.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-            }
-            return res;
-          })
-          .catch(() => cached);
+    caches.match(req).then((cached) => {
+      const networkFetch = fetch(req)
+        .then((res) => {
+          if (res && res.ok && res.type === 'basic') {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => cached);
 
-        return cached || networkFetch;
-      })
+      return cached || networkFetch;
+    })
   );
 });
