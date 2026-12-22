@@ -1153,36 +1153,74 @@ textarea.input-field {
   margin: 0;
 }
 
-/* FAB alineado al contenedor max-width: 480px */
-.fab-layer {
+/* Tab Bar inferior (zona del pulgar) */
+.bottom-tabbar-wrap {
   position: fixed;
   left: 50%;
   transform: translateX(-50%);
-  bottom: calc(var(--safe-bottom) + 20px);
+  bottom: 0;
   width: 100%;
   max-width: 480px;
-  padding: 0 18px;
-  display: flex;
-  justify-content: flex-end;
-  pointer-events: none;
   z-index: 25;
+  padding: 0 12px calc(var(--safe-bottom) + 10px);
+  pointer-events: none;
 }
 
-.fab-btn {
+.bottom-tabbar {
   pointer-events: auto;
-  width: 58px;
-  height: 58px;
-  border-radius: 18px;
-  background: linear-gradient(135deg, var(--emerald-bright), var(--emerald));
-  color: #03150e;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 22px;
+  background: rgba(13, 20, 36, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.tab-btn {
+  min-height: 50px;
+  border-radius: 15px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 12px 28px -6px rgba(16, 185, 129, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
-  transition: transform 0.14s ease, box-shadow 0.15s ease;
+  gap: 3px;
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: transform 0.12s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
-.fab-btn:active { transform: scale(0.93); }
+.tab-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+}
+
+.tab-btn:active {
+  transform: scale(0.94);
+}
+
+.tab-btn-primary {
+  background: linear-gradient(135deg, var(--emerald-bright), var(--emerald));
+  color: #03150e;
+  box-shadow: 0 8px 20px -6px rgba(16, 185, 129, 0.55);
+}
+
+.tab-btn-primary:hover {
+  background: linear-gradient(135deg, #4ade80, var(--emerald-bright));
+  color: #03150e;
+}
+
+.tab-btn-danger:hover,
+.tab-btn-danger:active {
+  background: var(--rose-soft);
+  color: #fda4af;
+}
 
 /* ==================== MODALES Y BOTTOM SHEETS ==================== */
 .modal-backdrop {

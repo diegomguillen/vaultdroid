@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vaultdroid-vers1.032';
+const CACHE_NAME = 'vaultdroid-vers1.033';
 const ASSETS = [
   './',
   './index.html',
